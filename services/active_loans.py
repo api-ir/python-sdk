@@ -1,33 +1,23 @@
 """
-API.IR Python SDK — استعلام تسهیلات فعال بانکی
-
+API.IR Python SDK
+استعلام تسهیلات فعال بانکی
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/ActiveLoans"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def active_loans(
-    national_code: str,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def active_loans(national_code: str, timeout: Optional[int] = None) -> ApiResult:
     """
-    استعلام تسهیلات فعال بانکی
-
-    وب‌سرویس استعلام تسهیلات فعال روشی آسان برای مشاهده تسهیلات و وام‌های فعال مشتری است. از مجموع وام‌های دریافتی و مانده بدهی گرفته تا تسهیلات سررسید گذشته یا معوق اطلاع یابید. این سرویس یکی از روش های ایده‌آل برای اعتبارسنجی، تصمیم‌گیری مالی و افزایش شفافیت در فروش اقساطی خواهد بود
+    استعلام تسهیلات و وام‌های فعال، مانده بدهی و معوقات
 
     :param national_code: کد ملی یا شناسه ملی
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data یک dict با کلیدهای زیر است:
-        - count (int): تعداد تسهیلات فعال کاربر
-        - info (dict با کلیدهای nationalCode، name، totalAmount، debtTotalAmount، pastExpiredTotalAmount، deferredTotalAmount، suspiciousTotalAmount، dishonored)
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: نتیجه در result["data"]، مثل result["data"]["count"]
     """
     return request(URL, {
         "nationalCode": national_code,
-    }, timeout=timeout)
+    }, timeout)

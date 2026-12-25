@@ -1,35 +1,25 @@
 """
-API.IR Python SDK — ارسال پیامک خدماتی
-
+API.IR Python SDK
+ارسال پیامک خدماتی
 https://api.ir
 """
-
-from typing import List
+from typing import List, Optional
 
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/SendSms"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — ارسال گروهی پیامک به فهرستی از شماره‌ها
-TIMEOUT = 120
 
-
-def send_sms(
-    message: str,
-    mobiles: List[str],
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def send_sms(message: str, mobiles: List[str], timeout: Optional[int] = None) -> ApiResult:
     """
-    ارسال پیامک خدماتی
-
-    این وب سرویس برای ارسال انواع پیامک به تمامی شماره ها با خط اختصاصی و خدماتی می باشد.
+    ارسال انواع پیامک با خط اختصاصی و خدماتی به فهرستی از شماره‌ها
 
     :param message: متن پیامک
-    :param mobiles: موبابل ها به صورت لیست
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 120 ثانیه — ارسال گروهی پیامک به فهرستی از شماره‌ها
-    :return: مقدار data از نوع int است
+    :param mobiles: فهرست شماره‌های موبایل
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: نتیجه در result["data"]
     """
     return request(URL, {
         "message": message,
         "mobiles": mobiles,
-    }, timeout=timeout)
+    }, timeout)

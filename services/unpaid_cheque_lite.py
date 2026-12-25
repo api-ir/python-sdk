@@ -1,32 +1,23 @@
 """
-API.IR Python SDK — استعلام تعداد چک برگشتی Lite
-
+API.IR Python SDK
+استعلام تعداد چک برگشتی Lite
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/UnpaidChequeLite"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def unpaid_cheque_lite(
-    national_code: str,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def unpaid_cheque_lite(national_code: str, timeout: Optional[int] = None) -> ApiResult:
     """
-    استعلام تعداد چک برگشتی Lite
-
-    این سرویس به بانک ها و کسب وکارها کمک می کند تا ریسک اعتباری مشتریان را بهتر ارزیابی و مدیریت کنند. این نسخه از چک برگشتی نسخه Lite یا سبک آن بوده و فقط تعداد چک برگشتی فرد را استعلام می نماید. در نسخه های دیگر حسب سطح دسترسی بالاتر داده های بیشتری در خروجی نمایش داده می شود متفاوت است.
+    استعلام فقط تعداد چک‌های برگشتی فرد
 
     :param national_code: کد ملی
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data یک dict با کلیدهای زیر است:
-        - count (int): تعداد چک برگشتی
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: نتیجه در result["data"]، مثل result["data"]["count"]
     """
     return request(URL, {
         "nationalCode": national_code,
-    }, timeout=timeout)
+    }, timeout)

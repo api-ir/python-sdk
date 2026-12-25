@@ -1,40 +1,25 @@
 """
-API.IR Python SDK — استعلام پلاک های فعال
-
+API.IR Python SDK
+استعلام پلاک های فعال
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/ActivePlates"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def active_plates(
-    national_code: str,
-    mobile: str,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def active_plates(national_code: str, mobile: str, timeout: Optional[int] = None) -> ApiResult:
     """
-    استعلام پلاک های فعال
+    فهرست پلاک‌های فعال فرد با وضعیت فک و تاریخ
 
-    سرویس «لیست پلاک‌های فعال» امکان دسترسی ساده و امن به تمام پلاک‌های فعال متعلق به یک فرد را فراهم می‌کند. با وارد کردن کد ملی و شماره موبایل، می‌توانید فهرست کامل پلاک‌ها، وضعیت فعال یا فک‌شده بودن هر پلاک، تاریخ فک و توضیحات مربوط به آن را مشاهده کنید. این سرویس برای مدیریت خودروها، بررسی سوابق مالکیت و کنترل دارایی‌ها بسیار کاربردی است و به افراد و سازمان‌ها اجازه می‌دهد اطلاعات پلاک‌ها را بدون پیچیدگی فنی، سریع و دقیق در اختیار داشته باشند.
-
-    :param national_code: کد ملی صاحب خودرو
-    :param mobile: شماره موبایل صاحب خودرو
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data یک list از dict است؛ کلیدهای هر عضو:
-        - nationalCode (str): کد ملی دارنده پلاک
-        - plateNumber (str): شماره پلاک خودرو
-        - revoked (bool): وضعیت فک پلاک
-        - revokedDate (str): تاریخ و زمان فک پلاک
-        - revokedDescription (str): توضیحات فک پلاک
-        - serialNumber (str): شماره سریال پلاک
+    :param national_code: کد ملی
+    :param mobile: شماره موبایل با قالب 09120001111
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: فهرست نتیجه در result["data"]
     """
     return request(URL, {
         "nationalCode": national_code,
         "mobile": mobile,
-    }, timeout=timeout)
+    }, timeout)

@@ -1,10 +1,9 @@
 """
-API.IR Python SDK — نقطه‌ی ورود بسته
-export همه‌ی توابع سرویس؛ استفاده: from apiir import shahkar, sms_otp
-
+API.IR Python SDK
+نقطه‌ی ورود؛ همه‌ی توابع سرویس از همین‌جا وارد می‌شوند
 https://api.ir
 """
-
+from . import config
 from .services.echo import echo
 from .services.shahkar import shahkar
 from .services.shahkar_lite import shahkar_lite
@@ -20,10 +19,12 @@ from .services.call_otp import call_otp
 from .services.call_otp_alt import call_otp_alt
 from .services.sms_otp import sms_otp
 from .services.send_sms import send_sms
-from .services.video_verify_speech_text import video_verify_speech_text
 from .services.video_verify import video_verify
 from .services.enamad import enamad
+from .services.educational_exemption import educational_exemption
 from .services.is_holiday import is_holiday
+from .services.vehicle_info_otp import vehicle_info_otp
+from .services.vehicle_info import vehicle_info
 from .services.wallpaper import wallpaper
 from .services.ip_location import ip_location
 from .services.check_email import check_email
@@ -57,13 +58,14 @@ from .services.medical_license import medical_license
 from .services.active_loans import active_loans
 from .services.passport_status import passport_status
 from .services.driving_score import driving_score
-from .services.driving_lisense import driving_lisense
 from .services.driving_license import driving_license
 from .services.military_status import military_status
+from .services.active_plates_pro import active_plates_pro
 from .services.active_plates import active_plates
 from .services.plate_history import plate_history
-from .services.vehicle_card import vehicle_card
-from .services.vehicle_info import vehicle_info
+from .services.vehicle_document import vehicle_document
+from .services.technical_inspection import technical_inspection
+from .services.vehicle_violation_summary import vehicle_violation_summary
 from .services.vehicle_violation import vehicle_violation
 from .services.nationality_status import nationality_status
 from .services.watter_bill import watter_bill
@@ -72,10 +74,13 @@ from .services.gas_bill import gas_bill
 from .services.gas_bill_info import gas_bill_info
 from .services.power_bill import power_bill
 from .services.power_bill_info import power_bill_info
+from .services.mobile_bill import mobile_bill
+from .services.tel_bill import tel_bill
 
 __version__ = "1.0.0"
 
 __all__ = [
+    "config",
     "echo",
     "shahkar",
     "shahkar_lite",
@@ -91,10 +96,12 @@ __all__ = [
     "call_otp_alt",
     "sms_otp",
     "send_sms",
-    "video_verify_speech_text",
     "video_verify",
     "enamad",
+    "educational_exemption",
     "is_holiday",
+    "vehicle_info_otp",
+    "vehicle_info",
     "wallpaper",
     "ip_location",
     "check_email",
@@ -128,13 +135,14 @@ __all__ = [
     "active_loans",
     "passport_status",
     "driving_score",
-    "driving_lisense",
     "driving_license",
     "military_status",
+    "active_plates_pro",
     "active_plates",
     "plate_history",
-    "vehicle_card",
-    "vehicle_info",
+    "vehicle_document",
+    "technical_inspection",
+    "vehicle_violation_summary",
     "vehicle_violation",
     "nationality_status",
     "watter_bill",
@@ -143,4 +151,6 @@ __all__ = [
     "gas_bill_info",
     "power_bill",
     "power_bill_info",
+    "mobile_bill",
+    "tel_bill",
 ]

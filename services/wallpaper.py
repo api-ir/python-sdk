@@ -1,25 +1,20 @@
 """
-API.IR Python SDK — وب سرویس بگراند پویا برنامه
-
+API.IR Python SDK
+وب سرویس بگراند پویا برنامه
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/Wallpaper"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def wallpaper(timeout: int = TIMEOUT) -> ApiResult:
+def wallpaper(timeout: Optional[int] = None) -> ApiResult:
     """
-    وب سرویس بگراند پویا برنامه
+    دریافت روزانه‌ی تصویر پس‌زمینه‌ی جدید برای نرم‌افزار یا سایت
 
-    این وب سرویس به صورت روزانه تصاویر بک گراند جدیدی از سراسر جهان به شما نمایش می دهد که می تواند محیط نرم افزار و سایت شما را جذاب کند
-
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data از نوع str است
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: نتیجه در result["data"]
     """
-    return request(URL, {}, timeout=timeout)
+    return request(URL, {}, timeout)

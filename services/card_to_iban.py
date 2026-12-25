@@ -1,34 +1,23 @@
 """
-API.IR Python SDK — سرویس تبدیل کارت به شبا
-
+API.IR Python SDK
+سرویس تبدیل کارت به شبا
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/CardToIban"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def card_to_iban(
-    card_number: str,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def card_to_iban(card_number: str, timeout: Optional[int] = None) -> ApiResult:
     """
-    سرویس تبدیل کارت به شبا
+    دریافت مشخصات شبای یک کارت بانکی
 
-    با این وب سرویس می توانید مشخصات شبا یک کارت بانکی را دریافت نمایید
-
-    :param card_number: cardNumber
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data یک dict با کلیدهای زیر است:
-        - name (str): نام
-        - iban (str): شبا
-        - bankName (str): نام بانک
+    :param card_number: شماره کارت بانکی ۱۶ رقمی
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: نتیجه در result["data"]، مثل result["data"]["iban"]
     """
     return request(URL, {
         "cardNumber": card_number,
-    }, timeout=timeout)
+    }, timeout)

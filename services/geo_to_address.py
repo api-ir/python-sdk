@@ -1,37 +1,25 @@
 """
-API.IR Python SDK — تبدیل لوکیشن به آدرس
-
+API.IR Python SDK
+تبدیل لوکیشن به آدرس
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/GeoToAddress"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def geo_to_address(
-    latitude: float,
-    longitude: float,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def geo_to_address(latitude: float, longitude: float, timeout: Optional[int] = None) -> ApiResult:
     """
-    تبدیل لوکیشن به آدرس
+    تبدیل مختصات جغرافیایی به استان، شهر و آدرس
 
-    این وب سرویس با دریافت مختصات نقطه Latitude و Longitude آدرس را بر می گرداند. خروجی این وب سرویس استان، شهر و آدرس است
-
-    :param latitude: طول جغرافیایی
-    :param longitude: عرض جغرافیایی
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data یک dict با کلیدهای زیر است:
-        - province (str): استان
-        - city (str): شهر
-        - address (str): آدرس
+    :param latitude: مختصات Latitude
+    :param longitude: مختصات Longitude
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: نتیجه در result["data"]، مثل result["data"]["city"]
     """
     return request(URL, {
         "latitude": latitude,
         "longitude": longitude,
-    }, timeout=timeout)
+    }, timeout)

@@ -1,36 +1,27 @@
 """
-API.IR Python SDK — تبدیل متن به صوت با هوش مصنوعی بومی
-
+API.IR Python SDK
+تبدیل متن به صوت با هوش مصنوعی بومی
 https://api.ir
 """
+from typing import Optional
 
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/TextToSpeech"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — تولید فایل صوتی با هوش مصنوعی، پردازش زمان‌بر
-TIMEOUT = 120
 
-
-def text_to_speech(
-    text: str,
-    male: bool,
-    tts_engine: int,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def text_to_speech(text: str, male: bool, tts_engine: int, timeout: Optional[int] = None) -> ApiResult:
     """
-    تبدیل متن به صوت با هوش مصنوعی بومی
+    تبدیل متن کوتاه به صوت با هوش مصنوعی بومی
 
-    این وب سرویس تبدیل متن های کوتاه به صوت با هوش مصنوعی کاربرد دارد نکته مهم اینکه این هوش مصنوعی بومی بوده در اینترنت ملی هم کار می کند و ارتباط بین المللی وابسته نیست
-
-    :param text: متن پیام
-    :param male: صدای گوینده آقا باشد یا خیر؟
-    :param tts_engine: موتور هوشمند=1 موتور با هوش مصنوعی بومی=2 هوش مصنوعی خارجی=3
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 120 ثانیه — تولید فایل صوتی با هوش مصنوعی، پردازش زمان‌بر
-    :return: مقدار data از نوع str است
+    :param text: متن کوتاه برای تبدیل به صوت
+    :param male: صدای گوینده‌ی آقا True و خانم False
+    :param tts_engine: موتور تبدیل؛ مقدارها در نکته آمده است
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: نتیجه در result["data"]
     """
     return request(URL, {
         "text": text,
         "male": male,
         "ttsEngine": tts_engine,
-    }, timeout=timeout)
+    }, timeout)

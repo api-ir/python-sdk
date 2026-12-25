@@ -1,31 +1,23 @@
 """
-API.IR Python SDK — وب سرویس تشخیص IP ایرانی
-
+API.IR Python SDK
+وب سرویس تشخیص IP ایرانی
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/IPIsIran"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def ip_is_iran(
-    ip: str,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def ip_is_iran(ip: str, timeout: Optional[int] = None) -> ApiResult:
     """
-    وب سرویس تشخیص IP ایرانی
+    تشخیص ایرانی بودن IP کاربر
 
-    ایرانی بودن IP کاربر را مشخص می کند
-
-    :param ip: آی پی ورژن 4
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data از نوع bool است
+    :param ip: نشانی IP نسخه‌ی ۴
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: مقدار result["data"] برابر True یعنی آی‌پی ایرانی است
     """
     return request(URL, {
         "ip": ip,
-    }, timeout=timeout)
+    }, timeout)

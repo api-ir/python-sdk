@@ -1,31 +1,23 @@
 """
-API.IR Python SDK — اعتبار سنجی ایمیل
-
+API.IR Python SDK
+اعتبار سنجی ایمیل
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/CheckEmail"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def check_email(
-    email: str,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def check_email(email: str, timeout: Optional[int] = None) -> ApiResult:
     """
-    اعتبار سنجی ایمیل
+    استعلام صحت آدرس و فعال بودن یک ایمیل
 
-    این وب سرویس صحت آدرس و فعال بودن یک ایمیل را استعلام می نماید
-
-    :param email: ایمیل
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data از نوع bool است
+    :param email: نشانی ایمیل
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: مقدار result["data"] برابر True یعنی ایمیل معتبر است
     """
     return request(URL, {
         "email": email,
-    }, timeout=timeout)
+    }, timeout)

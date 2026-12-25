@@ -1,18 +1,21 @@
-# SDK رسمی Python — api.ir
+<div dir="rtl">
 
-> رابط رسمی پایتون برای وب‌سرویس‌های **api.ir** — ساده، خوانا، با تنها یک وابستگی (`requests`).
-> Python 3.9+ · توابع ساده با type hint · بدون کلاس و بدون async · فقط سمت سرور
+# کیت توسعه‌ی رسمی Python برای api.ir
+
+با این SDK وب‌سرویس‌های api.ir را در هر پروژه‌ی سمت سرور Python، مثل Django، Flask یا FastAPI، فراخوانی کنید.
+
+نسخه‌ی `1.0.0`
 
 **فهرست مطالب**
 
 1. [معرفی api.ir](#۱-معرفی-apiir)
-2. [ثبت‌نام و دریافت کلید](#۲-ثبت‌نام-و-دریافت-کلید)
+2. [ثبت‌نام و دریافت کلید](#۲-ثبتنام-و-دریافت-کلید)
 3. [شروع سریع](#۳-شروع-سریع)
 4. [قرارداد خروجی](#۴-قرارداد-خروجی)
-5. [فهرست کامل وب‌سرویس‌ها](#۵-فهرست-کامل-وب‌سرویس‌ها)
+5. [فهرست کامل وب‌سرویس‌ها](#۵-فهرست-کامل-وبسرویسها)
 6. [راهنمای هر سرویس](#۶-راهنمای-هر-سرویس)
 7. [سناریوهای پرکاربرد](#۷-سناریوهای-پرکاربرد)
-8. [تست بدون هزینه](#۸-تست-بدون-هزینه)
+8. [بررسی اتصال و کلید](#۸-بررسی-اتصال-و-کلید)
 9. [مدیریت خطا](#۹-مدیریت-خطا)
 10. [نکات امنیتی و عملیاتی](#۱۰-نکات-امنیتی-و-عملیاتی)
 11. [پشتیبانی و منابع](#۱۱-پشتیبانی-و-منابع)
@@ -21,7 +24,7 @@
 
 ## ۱. معرفی api.ir
 
-**api.ir** یک **پلتفرم جامع ارائه وب‌سرویس** است که احراز هویت، استعلام‌های هویتی و بانکی، OTP پیامکی و صوتی و پیامک را با **استاندارد واحد** و **پایداری بالا** از طریق **یک کلید یکپارچه** در اختیار شما می‌گذارد.
+پلتفرم ابری **api.ir** وب‌سرویس‌های **احراز هویت، استعلام هویتی و بانکی، کد تایید (OTP) و پیامک** را یکجا و با **یک کلید یکپارچه** در اختیار کسب‌وکار شما می‌گذارد. همه‌ی سرویس‌ها **ساختار RESTful یکسان** دارند؛ یک بار متصل می‌شوید و هر قابلیت تازه را با چند خط کد به نرم‌افزارتان اضافه می‌کنید. با **پایداری بالای ۹۹.۹٪**، زیرساختی مطمئن برای رشد کسب‌وکارتان دارید. همین امروز بدون هزینه‌ی اولیه شروع کنید و فقط به اندازه‌ی مصرف بپردازید.
 
 ### ویژگی‌های کلیدی
 
@@ -41,9 +44,9 @@
 
 ## ۲. ثبت‌نام و دریافت کلید
 
-1. **ثبت‌نام**: ساخت حساب کاربری در `https://p.api.ir` — رایگان و **بدون هزینه‌ی اولیه**.
-2. **ساخت کلید**: ورود به پنل `https://p.api.ir` و ساخت کلید API؛ هر حساب **۵ کلید رایگان** و اتصال **۵ نرم‌افزار یا پلتفرم** دارد؛ کلید **آنی و لحظه‌ای** فعال می‌شود؛ **مدیریت IP و محدودیت برای هر کلید** از همان پنل انجام می‌شود.
-3. **قرار دادن کلید در SDK**: کلید را کپی کنید و در متغیر محیطی `APIIR_TOKEN` (یا `TOKEN` در `config.py`) قرار دهید، سپس به بخش ۳ «شروع سریع» بروید. اعتبار حساب و **لاگ همه‌ی فراخوانی‌ها** نیز در همان پنل دیده می‌شود (**پرداخت به‌ازای مصرف**).
+1. **ثبت‌نام:** در پنل کاربری `https://p.api.ir` حساب رایگان بسازید؛ هزینه‌ی اولیه ندارد.
+2. **ساخت کلید:** در همان پنل یک کلید API بسازید. هر حساب **۵ کلید رایگان** دارد، کلید **آنی** فعال می‌شود و برای هر کلید می‌توانید **محدودیت IP** تعیین کنید.
+3. **قرار دادن کلید در SDK:** کلید را کپی کنید و در متغیر محیطی `APIIR_TOKEN` قرار دهید، سپس به بخش ۳ بروید. اعتبار حساب و لاگ همه‌ی فراخوانی‌ها در همان پنل دیده می‌شود.
 
 > برای هر نرم‌افزار یک کلید مجزا بسازید و پس از تحویل پروژه کلید را حذف کنید.
 
@@ -51,30 +54,40 @@
 
 ## ۳. شروع سریع
 
-**پیش‌نیاز:** Python 3.9 یا بالاتر.
+**پیش‌نیاز:** Python نسخه‌ی 3.10 به بالا
 
-1. در `https://p.api.ir` ثبت‌نام کنید و یک کلید بسازید (بخش ۲).
-2. وابستگی را نصب کنید:
+1. پوشه‌ی `apiir` را از مخزن یا فایل Release دریافت و نصب کنید:
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+</div>
 
-3. کلید را به‌صورت متغیر محیطی تنظیم کنید:
+```bash
+git clone https://github.com/api-ir/python-sdk.git apiir
+pip install ./apiir
+```
 
-   ```bash
-   # Linux / macOS
-   export APIIR_TOKEN="کلید-شما"
+<div dir="rtl">
 
-   # Windows (PowerShell)
-   $env:APIIR_TOKEN = "کلید-شما"
-   ```
+2. کلید را در متغیر محیطی `APIIR_TOKEN` قرار دهید. هر سه تنظیم پیش از فراخوانی از کد هم قابل تغییرند:
 
-4. نمونه کد زیر را اجرا کنید.
+</div>
 
-سه تنظیم SDK — `TOKEN`، `TIMEOUT` و `SSL_VERIFY` — کنار هم در فایل `config.py` قرار دارند و در چهار زیربخش زیر توضیح داده شده‌اند. `timeout` علاوه بر تنظیم سراسری، در هر فراخوانی نیز قابل تغییر است.
+```python
+from apiir import config
+
+config.TOKEN = "YOUR_API_TOKEN"
+config.TIMEOUT = 90
+config.SSL_VERIFY = True
+```
+
+<div dir="rtl">
+
+3. نمونه‌ی زیر را اجرا کنید.
 
 ### نمونه کد شروع سریع
+
+این نمونه بررسی می‌کند که کد ملی و شماره موبایل متعلق به یک نفر باشند:
+
+</div>
 
 ```python
 from apiir import shahkar
@@ -82,174 +95,165 @@ from apiir import shahkar
 result = shahkar("0010007700", "09120000000", False)
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print("✅ تطابق تایید شد." if result["data"] is True else "❌ تطابق ندارد.")
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("تطابق دارد" if result["data"] else "تطابق ندارد")
 ```
+
+<div dir="rtl">
 
 ### احراز هویت
 
-احراز هویت با استاندارد **Bearer Token** انجام می‌شود. کلید از پنل کاربری `https://p.api.ir` ساخته می‌شود (۵ کلید رایگان برای هر حساب). شما فقط متغیر محیطی `APIIR_TOKEN` (یا `config.TOKEN`) را تنظیم می‌کنید و SDK آن را به‌صورت خودکار در هدر `Authorization: Bearer {token}` همه‌ی درخواست‌ها قرار می‌دهد. هیچ تابع سرویسی پارامتر توکن ندارد.
+کلید را در پنل `https://p.api.ir` بسازید و در متغیر محیطی `APIIR_TOKEN` یا متغیر `TOKEN` فایل `config.py` قرار دهید. SDK آن را در هدر `Authorization` همه‌ی درخواست‌ها می‌فرستد و هیچ سرویسی پارامتر کلید ندارد. کلید تنظیم‌نشده یا نامعتبر، خروجی ناموفق با کد `401` می‌دهد. کلید را فقط سمت سرور نگه دارید.
 
-کلید نامعتبر یا تنظیم‌نشده با `success = False` و `code = 401` برمی‌گردد (بخش ۹). محدودیت IP برای هر کلید از همان پنل قابل تنظیم است و توکن فقط سمت سرور نگه‌داری می‌شود.
+### تنظیم Timeout
 
-```python
-# config.py
-TOKEN = os.getenv("APIIR_TOKEN", "YOUR_API_TOKEN")
-TIMEOUT = 30
-SSL_VERIFY = True
-```
+مقدار سراسری **۹۰ ثانیه** است و با متغیر `TIMEOUT` در `config.py` تغییر می‌کند. برای تغییر آن در یک فراخوانی، آرگومان `timeout` را بر حسب ثانیه بدهید:
 
-### مهلت پاسخ (timeout)
-
-`config.TIMEOUT` (ثانیه) مهلت سراسری سرویس‌های سبک است و پیش‌فرض آن ۳۰ ثانیه است. هر سرویس ثابت `TIMEOUT` مخصوص خودش را در فایل خودش دارد؛ سرویس‌های حجیم (ویدئو، تصویر Base64، پردازش هوش مصنوعی، ارسال گروهی) مهلت بزرگ‌تری (۱۲۰ ثانیه) دارند و تغییر `config.TIMEOUT` روی آن‌ها اثر ندارد. مهلت هر سرویس در بخش ۶ آمده است.
-
-در هر فراخوانی می‌توانید مهلت را با آرگومان `timeout=` تغییر دهید:
+</div>
 
 ```python
-result = shahkar("0010007700", "09120000000", False, timeout=10)
+result = shahkar("0010007700", "09120000000", False, timeout=20)
 ```
 
-وقتی مهلت تمام شود، خروجی همان dict استاندارد با `success = False` و متن خطا در `message` است و هیچ استثنایی پرتاب نمی‌شود.
+<div dir="rtl">
+
+با پایان این زمان، خروجی ناموفق است و دلیل آن در `message` می‌آید؛ هیچ استثنایی پرتاب نمی‌شود.
 
 ### اعتبارسنجی SSL
 
-`config.SSL_VERIFY` پیش‌فرض `True` است و گواهی سرور `s.api.ir` را از طریق `verify=` در `requests` بررسی می‌کند. این تنظیم **سراسری** است، برای همه‌ی توابع یکسان اعمال می‌شود و به‌ازای هر فراخوانی قابل تغییر نیست.
+مقدار `SSL_VERIFY` در `config.py` پیش‌فرض فعال است و برای همه‌ی سرویس‌ها یکسان اعمال می‌شود. راه‌حل درست خطای گواهی، به‌روزرسانی بسته‌ی `certifi` است.
 
-فقط اگر محیط داخلی شما خطای گواهی می‌دهد و **فقط به‌صورت موقت** آن را `False` کنید. راه‌حل درست به‌روزرسانی بسته‌ی `certifi` است:
-
-```bash
-pip install --upgrade certifi
-```
-
-> **هشدار:** خاموش کردن `SSL_VERIFY` امنیت ارتباط را از بین می‌برد و کلید و داده‌های هویتی شما را در معرض شنود قرار می‌دهد.
+> **هشدار:** خاموش کردن اعتبارسنجی SSL کلید و داده‌های شما را در معرض شنود قرار می‌دهد. فقط به‌صورت موقت و برای عیب‌یابی از آن استفاده کنید.
 
 ---
 
 ## ۴. قرارداد خروجی
 
-هر تابع سرویس **همیشه** یک `dict` با همین چهار کلید برمی‌گرداند:
+همه‌ی سرویس‌ها در هر شرایطی یک `dict` با این چهار عضو برمی‌گردانند:
 
-| کلید | نوع | توضیح |
+| عضو | نوع | معنا |
 |---|---|---|
-| `success` | `bool` | فقط وقتی `True` است که سرویس هم `True` برگردانده باشد |
-| `code` | `int` | فیلد `code` سرویس؛ معادل عددی `message` |
-| `message` | `Optional[str]` | پیام قابل نمایش به کاربر؛ در حالت خطا هرگز `None` نیست |
-| `data` | `Any` | فیلد `data` سرویس؛ نوع آن برای هر سرویس در بخش ۶ آمده است |
+| `success` | `bool` | فقط وقتی `true` است که سرویس موفق اعلام کرده باشد |
+| `code` | `int` | کد سرویس؛ پیش از دریافت پاسخ `0` |
+| `message` | `str` یا `None` | پیام سرویس یا دلیل خطا؛ اگر سرویس پیامی نفرستد خالی است |
+| `data` | هر نوع یا `None` | نتیجه‌ی سرویس؛ در حالت خطا معمولاً خالی |
 
-> همیشه اول `success` را بررسی کنید، سپس در صورت `None` نبودن `data`، مقدار آن را بخوانید.
+> **همیشه اول `success` را بررسی کنید، سپس در صورت `None` نبودن `data`، مقدار آن را بخوانید.**
 
-**الگوی استاندارد مدیریت خطا:**
+الگوی استاندارد استفاده:
+
+</div>
 
 ```python
-from apiir import person_info
-
-result = person_info("0010007700", "1370/1/1")
+result = shahkar("0010007700", "09120000000", False)
 
 if not result["success"]:
-    # ناموفق: پیام را نمایش دهید و متوقف شوید
-    print(f"❌ {result['message']} (code: {result['code']})")
-elif result["data"] is not None:
-    print(result["data"]["firstName"], result["data"]["lastName"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+data = result["data"]
 ```
 
-هیچ تابعی استثنا پرتاب نمی‌کند. در هر شرایطی — خطای شبکه، پایان مهلت، خطای SSL، پاسخ غیر ۲۰۰، پاسخ غیرقابل تبدیل — همین dict برمی‌گردد. اگر استثنایی رخ داده باشد، متن آن در `message` است و `code` برابر `0` می‌ماند. کد HTTP در خروجی SDK وجود ندارد.
+<div dir="rtl">
+
+موفق بودن یعنی درخواست پردازش شده است، نه مثبت بودن نتیجه. در سرویس‌های تطبیق، `success` برابر `true` و `data` برابر `false` یعنی «تطابق ندارد».
 
 ---
 
 ## ۵. فهرست کامل وب‌سرویس‌ها
 
-۶۷ وب‌سرویس، به همان ترتیب OpenAPI (`https://s.api.ir/json`):
+همه‌ی ۷۲ سرویس به ترتیب مستندات رسمی:
 
 | سرویس | نام فارسی | شرح مختصر | پیاده‌سازی |
 |---|---|---|---|
-| `Echo` | Echo | این وب سرویس برای تمرین، تست، دیباگ و پیاده سازی صحیح و رایگان وب سرویس … | [echo.py](services/echo.py) |
-| `Shahkar` | احراز هویت شاهکار | وب سرویس شاهکار تطبیق کد ملی با شماره موبایل را استعلام می نماید | [shahkar.py](services/shahkar.py) |
-| `ShahkarLite` | احراز هویت شاهکار Lite | این وب سرویس نسخه Lite وب سرویس شاهکار است | [shahkar_lite.py](services/shahkar_lite.py) |
-| `ShahkarPro` | احراز هویت شاهکار Pro | وب سرویس شاهکار پرو تطبیق کد ملی با شماره موبایل را استعلام می نماید | [shahkar_pro.py](services/shahkar_pro.py) |
-| `PersonInfo` | استعلام مشخصات هویتی | این وب سرویس با دریافت کد ملی و تاریخ تولد صحیح مشخصات هویتی و همین … | [person_info.py](services/person_info.py) |
-| `PersonData` | استعلام مشخصات هویتی 2 | این وب سرویس با دریافت کد ملی و تاریخ تولد صحیح مشخصات هویتی و همین … | [person_data.py](services/person_data.py) |
-| `CardMatch` | تطبیق کد ملی با کارت بانکی | با وب سرویس تطبیق کد ملی با کارت بانکی می توانید از دریافت صحیح کارت … | [card_match.py](services/card_match.py) |
-| `CardMobileMatch` | تطبیق کارت بانکی با موبایل | با وب سرویس تطبیق موبایل با کارت بانکی می توانید از دریافت صحیح کارت ملی … | [card_mobile_match.py](services/card_mobile_match.py) |
-| `IbanMatch` | تطبیق کد ملی با شبا | با وب سرویس استعلام تطبیق کد ملی با شبا می توانید مطمئن شوید که شبا … | [iban_match.py](services/iban_match.py) |
-| `IbanMatchPro` | تطبیق کد ملی با شبا پرو (سیاح) | سرویس تطبیق شماره شبا و کد ملی **بدون تاریخ تولد** امکان اعتبارسنجی مالک حساب بانکی … | [iban_match_pro.py](services/iban_match_pro.py) |
-| `Call` | وب سرویس تماس تلفنی | این وب سرویس برای برقراری تماس با مشتری است با این وب سرویس می توانید … | [call.py](services/call.py) |
-| `CallOTP` | وب سرویس OTP تلفنی | نرخ ارسال پیامک با خط خدماتی از بهترین شبکه پیامکی کمتر 95%است برای همین شرکت … | [call_otp.py](services/call_otp.py) |
-| `CallOTPalt` | وب سرویس OTP تلفنی alt | تماس با قابلیت هایی که دارد به عنوان گزینه پشتیبان برای پیامک نیز می باشد | [call_otp_alt.py](services/call_otp_alt.py) |
-| `SmsOTP` | وب سرویس OTP پیامکی | برای ارسال کد یا رمز پیامکی به تمامی شماره ها دیگه به خط خدماتی یا … | [sms_otp.py](services/sms_otp.py) |
-| `SendSms` | ارسال پیامک خدماتی | این وب سرویس برای ارسال انواع پیامک به تمامی شماره ها با خط اختصاصی و … | [send_sms.py](services/send_sms.py) |
-| `VideoVerifySpeechText` | دریافت متن تصادفی ورودی احراز ویدئویی | این سرویس با هر بار اجرا متنی تصاوفی جهت خواندن در احراز ویدئویی تولید می … | [video_verify_speech_text.py](services/video_verify_speech_text.py) |
-| `VideoVerify` | احراز ویدئویی بایومتریک | احراز هویت بایومتریک +Live، نوعی احراز بایومتریک ویدئویی است که فیلم کوتاه از چهره فرد … | [video_verify.py](services/video_verify.py) |
-| `Enamad` | استعلام دارنده اینماد | با این وب سرویس می توانید وضعیت نماد اعتماد یک وب سایت را استعلام کنید | [enamad.py](services/enamad.py) |
-| `IsHoliday` | استعلام تعطیلی امروز | این وب سرویس وضعیت تعطیل بودن امروز را تعیین می کند و برای اجرا یا … | [is_holiday.py](services/is_holiday.py) |
-| `Wallpaper` | وب سرویس بگراند پویا برنامه | این وب سرویس به صورت روزانه تصاویر بک گراند جدیدی از سراسر جهان به شما … | [wallpaper.py](services/wallpaper.py) |
-| `IPLocation` | وب سرویس تشخیص موقعیت IP | لوکیشن یک IP را بر می گرداند | [ip_location.py](services/ip_location.py) |
-| `CheckEmail` | اعتبار سنجی ایمیل | این وب سرویس صحت آدرس و فعال بودن یک ایمیل را استعلام می نماید | [check_email.py](services/check_email.py) |
-| `IPIsIran` | وب سرویس تشخیص IP ایرانی | ایرانی بودن IP کاربر را مشخص می کند | [ip_is_iran.py](services/ip_is_iran.py) |
-| `MyIP` | وب سرویس دریافت IP برنامه (کلاینت) | شناسه IP شما را بر می گرداند و برای بررسی اتصال به اینترنت و تنظیمات … | [my_ip.py](services/my_ip.py) |
-| `BankAccountInfo` | استعلام شبا با شماره حساب | این وب سرویس شماره حساب بانکی را استعلام کرده و شماره شبا را متعلق به … | [bank_account_info.py](services/bank_account_info.py) |
-| `BankCardInfo` | استعلام مشخصات کارت بانکی | با این وب سرویس می توانید از طریق شماره کارت، نام دارنده کارت + شماره … | [bank_card_info.py](services/bank_card_info.py) |
-| `CardInfo` | استعلام نام مالک کارت بانکی | با این وب سرویس می توانید نام صاحب یک کارت بانکی را استعلام نمایید | [card_info.py](services/card_info.py) |
-| `CardToIban` | سرویس تبدیل کارت به شبا | با این وب سرویس می توانید مشخصات شبا یک کارت بانکی را دریافت نمایید | [card_to_iban.py](services/card_to_iban.py) |
-| `IbanInfo` | استعلام نام دارنده شبا | با این وب سرویس می توانید نام شخص و نام بانک و وضعیت فعال بودن … | [iban_info.py](services/iban_info.py) |
-| `CompanyInfo` | استعلام شخص حقوقی | این وب سرویس با دریافت شناسه ملی، اطلاعات ثبتی آن شخص حقوقی ( شرکت یا … | [company_info.py](services/company_info.py) |
-| `CompanyMembers` | استعلام اعضای هیئت مدیره | فهرست اعضای هیئت مدیره یک شرکت یا سازمان را همراه با اطلاعات مربوط به سمت‌ها … | [company_members.py](services/company_members.py) |
-| `CompanyNewspapers` | استعلام اگهی های روزنامه رسمی | این وب سرویس اطلاعات آگهی‌های منتشر شده در روزنامه‌های رسمی و محلی شرکت ها استعلام … | [company_newspapers.py](services/company_newspapers.py) |
-| `CompanySignatories` | استعلام صاحبین حق امضا شرکت‌ها | تایید قرارداد ها و امضاء اسناد تنها توسط امضاء دار معتبر است | [company_signatories.py](services/company_signatories.py) |
-| `TaxRecords` | استعلام پرونده ها مالیاتی | با استفاده از این سرویس می توانید پرونده یا پرونده های مالیاتی و وضعیت ثبت … | [tax_records.py](services/tax_records.py) |
-| `GeoToAddress` | تبدیل لوکیشن به آدرس | این وب سرویس با دریافت مختصات نقطه Latitude و Longitude آدرس را بر می گرداند | [geo_to_address.py](services/geo_to_address.py) |
-| `PostalCodeInfo` | سرویس استعلام کدپستی | با این وب سرویس می توانید با داشتن کد پستی آدرس دقیق آن را از … | [postal_code_info.py](services/postal_code_info.py) |
-| `PostalCodePro` | سرویس استعلام کدپستی نسخه Pro | با این وب سرویس می توانید با داشتن کد پستی آدرس دقیق آن را از … | [postal_code_pro.py](services/postal_code_pro.py) |
-| `PostalTracking` | سرویس رهیگیری بسته پستی | با سرویس استعلام مرسولات پستی می‌توانید وضعیت بسته‌های پستی خود را به‌سادگی و در هر … | [postal_tracking.py](services/postal_tracking.py) |
-| `PostalCodeLocation` | سرویس دریافت لوکیشن با کدپستی | وب سرویس استعلام و دریافت لوکیشن با کد پستی، این وب سرویس نقش مهمی در … | [postal_code_location.py](services/postal_code_location.py) |
-| `ChatGPT` | وب سرویس Chat GPT | این وب سرویس gpt ورژن 4 است که دسترسی ان برای ایرانیان با محدودیت هایی … | [chat_gpt.py](services/chat_gpt.py) |
-| `TextToSpeech` | تبدیل متن به صوت با هوش مصنوعی بومی | این وب سرویس تبدیل متن های کوتاه به صوت با هوش مصنوعی کاربرد دارد نکته … | [text_to_speech.py](services/text_to_speech.py) |
-| `Sana` | استعلام سامانه ثنا | این وب سرویس با دریافت شماره شناسه ملی، وضعیت داشتن یا نداشتن شماره ثنا را … | [sana.py](services/sana.py) |
-| `UnpaidCheque` | استعلام تعداد چک برگشتی | در این نسخه علاوه بر تعداد چک ، مبلغ چک های برگشت خورده نیز استعلام … | [unpaid_cheque.py](services/unpaid_cheque.py) |
-| `UnpaidChequeLite` | استعلام تعداد چک برگشتی Lite | این سرویس به بانک ها و کسب وکارها کمک می کند تا ریسک اعتباری مشتریان … | [unpaid_cheque_lite.py](services/unpaid_cheque_lite.py) |
-| `UnpaidChequePro` | استعلام تعداد چک برگشتی پرو | در نسخه پرو علاوه بر تعداد چک و مبلغ چک برگشتی، لیست چک ها به … | [unpaid_cheque_pro.py](services/unpaid_cheque_pro.py) |
-| `ChequeColor` | استعلام رنگ چک صیادی | سرویس «استعلام رنگ چک» به شما کمک می‌کند قبل از دریافت چک، از اعتبار مالی … | [cheque_color.py](services/cheque_color.py) |
-| `ChequeInfo` | استعلام مشخصات چک صیادی | با وب‌سرویس «استعلام شناسه چک صیادی»، می‌توانید اطلاعات کامل و دقیق چک‌ها را در عرض … | [cheque_info.py](services/cheque_info.py) |
-| `License` | استعلام اعتبار مجوز شغلی | با این وب سرویس می توانید اعتبار مجوز شغلی (پروانه کسب) شخصی یا شرکتی را … | [license.py](services/license.py) |
-| `MedicalLicense` | استعلام اعتبار پروانه پزشکی | با این وب سرویس می توانید اعتبار پروانه پزشکی را استعلام بگیرید | [medical_license.py](services/medical_license.py) |
-| `ActiveLoans` | استعلام تسهیلات فعال بانکی | وب‌سرویس استعلام تسهیلات فعال روشی آسان برای مشاهده تسهیلات و وام‌های فعال مشتری است | [active_loans.py](services/active_loans.py) |
-| `PassportStatus` | استعلام وضعیت پاسپورت | اگر در زمینه گردشگری فعالیت می کنید و می خواهید اعتبار پاسپورت فرد را چک … | [passport_status.py](services/passport_status.py) |
-| `DrivingScore` | استعلام نمره منفی گواهینامه | اطلاعات مربوط به نمرات منفی ثبت‌شده روی گواهینامه رانندگی را ارائه می‌دهد | [driving_score.py](services/driving_score.py) |
-| `DrivingLisense` | استعلام گواهینامه رانندگی قدیم | وب سرویس استعلام گواهینامه رانندگی، این امکان را به شما می دهد که اعتبار گواهینامه … | [driving_lisense.py](services/driving_lisense.py) |
-| `DrivingLicense` | استعلام گواهینامه رانندگی جدید | وب سرویس استعلام گواهینامه رانندگی، این امکان را به شما می دهد که اعتبار گواهینامه … | [driving_license.py](services/driving_license.py) |
-| `MilitaryStatus` | استعلام خدمت سربازی | این وب سرویس با دریافت کد ملی، کد وضعیت نظام وظیفه، توضیحات مرتبط با وضعیت … | [military_status.py](services/military_status.py) |
-| `ActivePlates` | استعلام پلاک های فعال | سرویس «لیست پلاک‌های فعال» امکان دسترسی ساده و امن به تمام پلاک‌های فعال متعلق به … | [active_plates.py](services/active_plates.py) |
-| `PlateHistory` | استعلام تاریخچه پلاک | با سرویس «تاریخچه پلاک» می توانید با وارد کردن شماره پلاک و کد ملی مالک، … | [plate_history.py](services/plate_history.py) |
-| `VehicleCard` | استعلام کارت و سند خودرو | اطلاعات مربوط به کارت خودرو و سند مالکیت را ارائه می‌دهد تا صحت و اعتبار … | [vehicle_card.py](services/vehicle_card.py) |
-| `VehicleInfo` | استعلام مشخصات و مدل خودرو | این سرویس با دریافت کد ملی و شماره پلاک شماره موتور ، شماره شاسی، شماره … | [vehicle_info.py](services/vehicle_info.py) |
-| `VehicleViolation` | وب سرویس استعلام خلافی خودرو | از طریق این وب سرویس می تواند میزان خلافی های خودرو را استعلام نمود | [vehicle_violation.py](services/vehicle_violation.py) |
-| `NationalityStatus` | استعلام وضعیت اتباع | این وب سرویس اطلاعات کارت اتباع را از مراجع انتظامی استعلام می نماید و اعتبار … | [nationality_status.py](services/nationality_status.py) |
-| `WatterBill` | وب سرویس قبض آب | وضعیت پرداخت قبوض آب مشترکین را بررسی و اطلاعات دقیق از بدهی‌ها و پرداخت‌های انجام‌شده … | [watter_bill.py](services/watter_bill.py) |
-| `WatterBillInfo` | وب سرویس قبض آب با جزئیات | وضعیت پرداخت قبوض آب مشترکین به همراه مشخصات استعلام می نماید | [watter_bill_info.py](services/watter_bill_info.py) |
-| `GasBill` | وب سرویس قبض گاز | وضعیت پرداخت و بدهی‌های قبوض گاز مشترکین را به‌صورت دقیق ارائه می‌کند | [gas_bill.py](services/gas_bill.py) |
-| `GasBillInfo` | وب سرویس قبض گاز با جزئیات | وضعیت پرداخت و بدهی های قبوض گاز مشترکین به همراه مشخصات اشتراک را استعلام می … | [gas_bill_info.py](services/gas_bill_info.py) |
-| `PowerBill` | وب سرویس قبض برق | اطلاعات مربوط به وضعیت پرداخت قبوض برق و بدهی‌های مشترک را ارائه می‌دهد | [power_bill.py](services/power_bill.py) |
-| `PowerBillInfo` | وب سرویس قبض برق با جزئیات | اطلاعات مربوط به وضعیت پرداخت قبوض برق + مشخصات مشترک را استعلام می نماید | [power_bill_info.py](services/power_bill_info.py) |
+| `Echo` | Echo | تست و پیاده‌سازی رایگان با ساختاری یکسان با سایر وب‌سرویس‌ها | [echo.py](services/echo.py) |
+| `Shahkar` | احراز هویت شاهکار | تطبیق کد ملی با شماره موبایل؛ استعلام رمزشده، پشتیبانی از اشخاص حقوقی | [shahkar.py](services/shahkar.py) |
+| `ShahkarLite` | احراز هویت شاهکار Lite | نسخه Lite شاهکار؛ تطبیق کد ملی با موبایل، مناسب کسب‌وکارهای کوچک | [shahkar_lite.py](services/shahkar_lite.py) |
+| `ShahkarPro` | احراز هویت شاهکار Pro | نسخه Pro شاهکار با پایداری بالاتر، مناسب سازمان‌ها و کسب‌وکارهای بزرگ | [shahkar_pro.py](services/shahkar_pro.py) |
+| `PersonInfo` | استعلام مشخصات هویتی | استعلام مشخصات هویتی و زنده بودن فرد با کد ملی و تاریخ تولد | [person_info.py](services/person_info.py) |
+| `PersonData` | استعلام مشخصات هویتی 2 | استعلام مشخصات هویتی و زنده بودن به‌همراه عکس کارت ملی | [person_data.py](services/person_data.py) |
+| `CardMatch` | تطبیق کد ملی با کارت بانکی | اطمینان از تعلق کارت بانکی به کد ملی مشتری | [card_match.py](services/card_match.py) |
+| `CardMobileMatch` | تطبیق کارت بانکی با موبایل | اطمینان از تعلق کارت بانکی به شماره موبایل مشتری | [card_mobile_match.py](services/card_mobile_match.py) |
+| `IbanMatch` | تطبیق کد ملی با شبا | اطمینان از تعلق شماره شبا به کد ملی مشتری | [iban_match.py](services/iban_match.py) |
+| `IbanMatchPro` | تطبیق کد ملی با شبا پرو (سیاح) | تطبیق شبا با کد ملی بدون تاریخ تولد (سیاح) | [iban_match_pro.py](services/iban_match_pro.py) |
+| `Call` | وب سرویس تماس تلفنی | برقراری تماس تلفنی و پخش پیام صوتی برای فهرستی از شماره‌ها | [call.py](services/call.py) |
+| `CallOTP` | وب سرویس OTP تلفنی | اعلام کد یک‌بارمصرف از طریق تماس تلفنی، پشتیبان پیامک | [call_otp.py](services/call_otp.py) |
+| `CallOTPalt` | وب سرویس OTP تلفنی alt | اعلام کد یک‌بارمصرف با تماس تلفنی روی شبکه‌ی مجزا، پشتیبان CallOTP | [call_otp_alt.py](services/call_otp_alt.py) |
+| `SmsOTP` | وب سرویس OTP پیامکی | ارسال کد یا رمز یک‌بارمصرف پیامکی به تمامی شماره‌ها | [sms_otp.py](services/sms_otp.py) |
+| `SendSms` | ارسال پیامک خدماتی | ارسال انواع پیامک با خط اختصاصی و خدماتی به فهرستی از شماره‌ها | [send_sms.py](services/send_sms.py) |
+| `VideoVerify` | احراز ویدئویی بایومتریک | احراز هویت بایومتریک ویدئویی با تطبیق چهره، زنده‌سنجی و گفتار | [video_verify.py](services/video_verify.py) |
+| `Enamad` | استعلام دارنده اینماد | استعلام وضعیت نماد اعتماد الکترونیکی یک وب‌سایت | [enamad.py](services/enamad.py) |
+| `EducationalExemption` | استعلام معافیت تحصیلی | استعلام وضعیت معافیت تحصیلی و تاریخ شروع و پایان آن | [educational_exemption.py](services/educational_exemption.py) |
+| `IsHoliday` | استعلام تعطیلی امروز | تعیین تعطیل بودن امروز برای اجرا یا توقف سرویس‌ها | [is_holiday.py](services/is_holiday.py) |
+| `VehicleInfoOtp` | سرویس رمز OTP دریافت مشخصات و مدل خودرو | ارسال کد یک‌بارمصرف به مالک خودرو، پیش‌نیاز `VehicleInfo` | [vehicle_info_otp.py](services/vehicle_info_otp.py) |
+| `VehicleInfo` | احراز مالکیت و مشخصات و مدل خودرو | استعلام مدل، سیستم، کاربری و رنگ خودرو با کد یک‌بارمصرف مالک | [vehicle_info.py](services/vehicle_info.py) |
+| `Wallpaper` | وب سرویس بگراند پویا برنامه | دریافت روزانه‌ی تصویر پس‌زمینه‌ی جدید برای نرم‌افزار یا سایت | [wallpaper.py](services/wallpaper.py) |
+| `IPLocation` | وب سرویس تشخیص موقعیت IP | دریافت موقعیت جغرافیایی یک IP | [ip_location.py](services/ip_location.py) |
+| `CheckEmail` | اعتبار سنجی ایمیل | استعلام صحت آدرس و فعال بودن یک ایمیل | [check_email.py](services/check_email.py) |
+| `IPIsIran` | وب سرویس تشخیص IP ایرانی | تشخیص ایرانی بودن IP کاربر | [ip_is_iran.py](services/ip_is_iran.py) |
+| `MyIP` | وب سرویس دریافت IP برنامه (کلاینت) | دریافت IP برنامه برای بررسی اتصال و تنظیم محدودیت IP کلیدها | [my_ip.py](services/my_ip.py) |
+| `BankAccountInfo` | استعلام شبا با شماره حساب | استعلام شماره شبای متعلق به یک شماره حساب بانکی | [bank_account_info.py](services/bank_account_info.py) |
+| `BankCardInfo` | استعلام مشخصات کارت بانکی | استعلام نام دارنده، شماره شبا و شماره حساب از شماره کارت | [bank_card_info.py](services/bank_card_info.py) |
+| `CardInfo` | استعلام نام مالک کارت بانکی | استعلام نام صاحب یک کارت بانکی | [card_info.py](services/card_info.py) |
+| `CardToIban` | سرویس تبدیل کارت به شبا | دریافت مشخصات شبای یک کارت بانکی | [card_to_iban.py](services/card_to_iban.py) |
+| `IbanInfo` | استعلام نام دارنده شبا | استعلام نام شخص، نام بانک و فعال بودن شبا | [iban_info.py](services/iban_info.py) |
+| `CompanyInfo` | استعلام شخص حقوقی | استعلام اطلاعات ثبتی شخص حقوقی با شناسه ملی | [company_info.py](services/company_info.py) |
+| `CompanyMembers` | استعلام اعضای هیئت مدیره | فهرست اعضای هیئت مدیره و سهامداران شرکت با سمت‌ها | [company_members.py](services/company_members.py) |
+| `CompanyNewspapers` | استعلام اگهی های روزنامه رسمی | استعلام آگهی‌های منتشرشده‌ی شرکت در روزنامه‌های رسمی | [company_newspapers.py](services/company_newspapers.py) |
+| `CompanySignatories` | استعلام صاحبین حق امضا شرکت‌ها | فهرست صاحبان حق امضای شرکت طبق روزنامه رسمی | [company_signatories.py](services/company_signatories.py) |
+| `TaxRecords` | استعلام پرونده ها مالیاتی | استعلام پرونده‌های مالیاتی و وضعیت ثبت‌نام اشخاص حقیقی و حقوقی | [tax_records.py](services/tax_records.py) |
+| `GeoToAddress` | تبدیل لوکیشن به آدرس | تبدیل مختصات جغرافیایی به استان، شهر و آدرس | [geo_to_address.py](services/geo_to_address.py) |
+| `PostalCodeInfo` | سرویس استعلام کدپستی | استعلام آدرس دقیق یک کد پستی از پست | [postal_code_info.py](services/postal_code_info.py) |
+| `PostalCodePro` | سرویس استعلام کدپستی نسخه Pro | استعلام آدرس دقیق کد پستی به‌همراه موقعیت جغرافیایی | [postal_code_pro.py](services/postal_code_pro.py) |
+| `PostalTracking` | سرویس رهیگیری بسته پستی | پیگیری وضعیت و رویدادهای مرسوله‌ی پستی با کد رهگیری | [postal_tracking.py](services/postal_tracking.py) |
+| `PostalCodeLocation` | سرویس دریافت لوکیشن با کدپستی | دریافت موقعیت جغرافیایی یک کد پستی | [postal_code_location.py](services/postal_code_location.py) |
+| `ChatGPT` | وب سرویس Chat GPT | دسترسی به GPT نسخه ۴ برای پردازش متن | [chat_gpt.py](services/chat_gpt.py) |
+| `TextToSpeech` | تبدیل متن به صوت با هوش مصنوعی بومی | تبدیل متن کوتاه به صوت با هوش مصنوعی بومی | [text_to_speech.py](services/text_to_speech.py) |
+| `Sana` | استعلام سامانه ثنا | استعلام داشتن یا نداشتن شماره ثنا برای شخص حقیقی یا حقوقی | [sana.py](services/sana.py) |
+| `UnpaidCheque` | استعلام تعداد چک برگشتی | استعلام تعداد و مبلغ چک‌های برگشتی (سطح ۲) | [unpaid_cheque.py](services/unpaid_cheque.py) |
+| `UnpaidChequeLite` | استعلام تعداد چک برگشتی Lite | استعلام فقط تعداد چک‌های برگشتی فرد | [unpaid_cheque_lite.py](services/unpaid_cheque_lite.py) |
+| `UnpaidChequePro` | استعلام تعداد چک برگشتی پرو | استعلام تعداد، مبلغ و فهرست چک‌های برگشتی با شعبه | [unpaid_cheque_pro.py](services/unpaid_cheque_pro.py) |
+| `ChequeColor` | استعلام رنگ چک صیادی | استعلام رنگ چک صیادی برای سنجش ریسک معامله | [cheque_color.py](services/cheque_color.py) |
+| `ChequeInfo` | استعلام مشخصات چک صیادی | استعلام مشخصات کامل چک صیادی با شناسه چک | [cheque_info.py](services/cheque_info.py) |
+| `License` | استعلام اعتبار مجوز شغلی | استعلام اعتبار مجوز شغلی (پروانه کسب) با کد پیگیری | [license.py](services/license.py) |
+| `MedicalLicense` | استعلام اعتبار پروانه پزشکی | استعلام اعتبار پروانه پزشکی | [medical_license.py](services/medical_license.py) |
+| `ActiveLoans` | استعلام تسهیلات فعال بانکی | استعلام تسهیلات و وام‌های فعال، مانده بدهی و معوقات | [active_loans.py](services/active_loans.py) |
+| `PassportStatus` | استعلام وضعیت پاسپورت | استعلام اعتبار و وضعیت گذرنامه‌ی فرد | [passport_status.py](services/passport_status.py) |
+| `DrivingScore` | استعلام نمره منفی گواهینامه | استعلام نمره منفی گواهینامه و اجازه‌ی رانندگی | [driving_score.py](services/driving_score.py) |
+| `DrivingLicense` | استعلام گواهینامه رانندگی جدید | استعلام اعتبار گواهینامه رانندگی (نسخه جدید) | [driving_license.py](services/driving_license.py) |
+| `MilitaryStatus` | استعلام خدمت سربازی | استعلام وضعیت نظام وظیفه با کد ملی و تاریخ تولد | [military_status.py](services/military_status.py) |
+| `ActivePlatesPro` | استعلام پلاک های فعال پرو | فهرست پلاک‌های فعال فرد فقط با کد ملی، همراه با محل شماره‌گذاری | [active_plates_pro.py](services/active_plates_pro.py) |
+| `ActivePlates` | استعلام پلاک های فعال | فهرست پلاک‌های فعال فرد با وضعیت فک و تاریخ | [active_plates.py](services/active_plates.py) |
+| `PlateHistory` | استعلام تاریخچه پلاک | تاریخچه‌ی پلاک، مدل خودرو و تاریخ نصب و فک | [plate_history.py](services/plate_history.py) |
+| `VehicleDocument` | استعلام کارت و سند خودرو | استعلام وضعیت کارت خودرو و سند مالکیت | [vehicle_document.py](services/vehicle_document.py) |
+| `TechnicalInspection` | وب سرویس معاینه فنی خودرو | استعلام معاینه فنی خودرو یا موتورسیکلت و تاریخ انقضای آن | [technical_inspection.py](services/technical_inspection.py) |
+| `VehicleViolationSummary` | وب سرویس استعلام جمعی خلافی خودرو | استعلام جمع خلافی‌های خودرو با شناسه قبض و پرداخت | [vehicle_violation_summary.py](services/vehicle_violation_summary.py) |
+| `VehicleViolation` | وب سرویس استعلام خلافی خودرو | استعلام خلافی‌های خودرو با جزئیات هر تخلف | [vehicle_violation.py](services/vehicle_violation.py) |
+| `NationalityStatus` | استعلام وضعیت اتباع | استعلام اعتبار کارت اتباع از مراجع انتظامی | [nationality_status.py](services/nationality_status.py) |
+| `WatterBill` | وب سرویس قبض آب | بررسی وضعیت پرداخت و بدهی قبض آب | [watter_bill.py](services/watter_bill.py) |
+| `WatterBillInfo` | وب سرویس قبض آب با جزئیات | وضعیت پرداخت قبض آب به‌همراه مشخصات مشترک | [watter_bill_info.py](services/watter_bill_info.py) |
+| `GasBill` | وب سرویس قبض گاز | بررسی وضعیت پرداخت و بدهی قبض گاز | [gas_bill.py](services/gas_bill.py) |
+| `GasBillInfo` | وب سرویس قبض گاز با جزئیات | وضعیت پرداخت قبض گاز به‌همراه مشخصات اشتراک | [gas_bill_info.py](services/gas_bill_info.py) |
+| `PowerBill` | وب سرویس قبض برق | بررسی وضعیت پرداخت و بدهی قبض برق | [power_bill.py](services/power_bill.py) |
+| `PowerBillInfo` | وب سرویس قبض برق با جزئیات | وضعیت پرداخت قبض برق به‌همراه مشخصات مشترک | [power_bill_info.py](services/power_bill_info.py) |
+| `MobileBill` | وب سرویس قبض موبایل | بررسی وضعیت پرداخت و بدهی قبض موبایل | [mobile_bill.py](services/mobile_bill.py) |
+| `TelBill` | وب سرویس قبض تلفن ثابت | بررسی وضعیت پرداخت و بدهی قبض تلفن ثابت | [tel_bill.py](services/tel_bill.py) |
 
 ---
 
 ## ۶. راهنمای هر سرویس
 
-نام پارامترها در پایتون snake_case است و SDK آن‌ها را به کلیدهای JSON سرویس (camelCase) نگاشت می‌کند. هر تابع علاوه بر پارامترهای زیر، آرگومان اختیاری `timeout` را نیز می‌پذیرد (بخش ۳ — «مهلت پاسخ»).
+همه‌ی سرویس‌ها به‌جز `Echo` از اعتبار حساب مصرف می‌کنند. همه‌ی توابع مستقیم از بسته‌ی `apiir` وارد می‌شوند.
 
-### `Echo` — Echo
+### Echo — Echo
 
-**کاربرد:** این وب سرویس برای تمرین، تست، دیباگ و پیاده سازی صحیح و رایگان وب سرویس ها قبل از پیاده سازی عملیاتی می باشد و ساختار آن با دیگر وب سرویس ها یکسان در نظر گرفته شده که بتوانید به آسانی …
+تست و پیاده‌سازی رایگان با ساختاری یکسان با سایر وب‌سرویس‌ها.
 
-**فایل:** [echo.py](services/echo.py) — **تابع:** `echo()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `name` | `str` | بله | نام شما؟ | `"علی"` |
+| `name` | رشته | بله | نام شما | `علی` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import echo
@@ -257,12 +261,16 @@ from apiir import echo
 result = echo("علی")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["greeting"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -275,28 +283,21 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `greeting` | `str` | دیتا نمونه رشته ای : پیام  خوش‌آمدگویی |
-| `job` | `str` | دیتا نمونه رشته ای : شغل |
-| `quirks` | `list[str]` | دیتا نمونه لیست : خصوصیات |
-| `tokenStatus` | `bool` | دیتا نمونه بولین : وضعیت توکن/کلید |
+<div dir="rtl">
 
-### `Shahkar` — احراز هویت شاهکار
+**نکته:** این سرویس رایگان است و برای بررسی اتصال و کلید پیش از پیاده‌سازی مناسب است (بخش ۸).
 
-**کاربرد:** وب سرویس شاهکار تطبیق کد ملی با شماره موبایل را استعلام می نماید
+### احراز هویت شاهکار — Shahkar
 
-**فایل:** [shahkar.py](services/shahkar.py) — **تابع:** `shahkar()`
+تطبیق کد ملی با شماره موبایل؛ استعلام رمزشده، پشتیبانی از اشخاص حقوقی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
-| `mobile` | `str` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
-| `is_company` | `bool` | بله | حقوقی یا حقیقی | `false` |
+| `national_code` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `is_company` | بولی | بله | شخص حقوقی `true` و شخص حقیقی `false` | `false` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import shahkar
@@ -304,31 +305,35 @@ from apiir import shahkar
 result = shahkar("0010007700", "09120000000", False)
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("تطابق دارد" if result["data"] else "تطابق ندارد")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### `ShahkarLite` — احراز هویت شاهکار Lite
+<div dir="rtl">
 
-**کاربرد:** این وب سرویس نسخه Lite وب سرویس شاهکار است
+**نکته:** برای شخص حقوقی، شناسه ملی را در `nationalCode` و `true` را در `isCompany` بدهید.
 
-**فایل:** [shahkar_lite.py](services/shahkar_lite.py) — **تابع:** `shahkar_lite()`
+### احراز هویت شاهکار Lite — ShahkarLite
 
-**پارامترها:**
+نسخه Lite شاهکار؛ تطبیق کد ملی با موبایل، مناسب کسب‌وکارهای کوچک.
 
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
-| `mobile` | `str` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import shahkar_lite
@@ -336,32 +341,34 @@ from apiir import shahkar_lite
 result = shahkar_lite("0010007700", "09120000000")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("تطابق دارد" if result["data"] else "تطابق ندارد")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### `ShahkarPro` — احراز هویت شاهکار Pro
+<div dir="rtl">
 
-**کاربرد:** وب سرویس شاهکار پرو تطبیق کد ملی با شماره موبایل را استعلام می نماید
+### احراز هویت شاهکار Pro — ShahkarPro
 
-**فایل:** [shahkar_pro.py](services/shahkar_pro.py) — **تابع:** `shahkar_pro()`
+نسخه Pro شاهکار با پایداری بالاتر، مناسب سازمان‌ها و کسب‌وکارهای بزرگ.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
-| `mobile` | `str` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
-| `is_company` | `bool` | بله | حقوقی یا حقیقی | `false` |
+| `national_code` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `is_company` | بولی | بله | شخص حقوقی `true` و شخص حقیقی `false` | `false` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import shahkar_pro
@@ -369,31 +376,35 @@ from apiir import shahkar_pro
 result = shahkar_pro("0010007700", "09120000000", False)
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("تطابق دارد" if result["data"] else "تطابق ندارد")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### `PersonInfo` — استعلام مشخصات هویتی
+<div dir="rtl">
 
-**کاربرد:** این وب سرویس با دریافت کد ملی و تاریخ تولد صحیح مشخصات هویتی و همین طور زنده بودن یک فرد را از ثبت احوال استعلام می نماید
+**نکته:** برای شخص حقوقی، شناسه ملی را در `nationalCode` و `true` را در `isCompany` بدهید.
 
-**فایل:** [person_info.py](services/person_info.py) — **تابع:** `person_info()`
+### استعلام مشخصات هویتی — PersonInfo
 
-**پارامترها:**
+استعلام مشخصات هویتی و زنده بودن فرد با کد ملی و تاریخ تولد.
 
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
-| `birth_date` | `str` | بله | تاریخ تولد به فرمت : 1370/1/1 | `"1371/1/1"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `birth_date` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import person_info
@@ -401,12 +412,16 @@ from apiir import person_info
 result = person_info("0010007700", "1371/1/1")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["firstName"], result["data"]["lastName"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -419,31 +434,20 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `nationalCode` | `str` | کد ملی استعلام شده |
-| `firstName` | `str` | نام |
-| `lastName` | `str` | نام خانوادگی |
-| `fatherName` | `str` | نام پدر |
-| `gender` | `int` | جنسیت (زن/مرد) |
-| `alive` | `bool` | وضعیت حیات (زنده/مرده) |
+<div dir="rtl">
 
-### `PersonData` — استعلام مشخصات هویتی 2
+**نکته:** استفاده از این سرویس به سطح مجوز trust level نیاز دارد.
 
-**کاربرد:** این وب سرویس با دریافت کد ملی و تاریخ تولد صحیح مشخصات هویتی و همین طور زنده بودن یک فرد را همراه با عکس کارت ملی از ثبت احوال استعلام می نماید
+### استعلام مشخصات هویتی 2 — PersonData
 
-**فایل:** [person_data.py](services/person_data.py) — **تابع:** `person_data()`
+استعلام مشخصات هویتی و زنده بودن به‌همراه عکس کارت ملی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
-| `birth_date` | `str` | بله | تاریخ تولد به فرمت : 1370/1/1 | `"1371/1/1"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `birth_date` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
 
-**مهلت پیش‌فرض:** ۱۲۰ ثانیه — پاسخ شامل تصویر کارت ملی به‌صورت Base64 است
-
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import person_data
@@ -451,12 +455,16 @@ from apiir import person_data
 result = person_data("0010007700", "1371/1/1")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["firstName"], result["data"]["lastName"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -470,35 +478,21 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `nationalCode` | `str` | کد ملی |
-| `firstName` | `str` | نام |
-| `lastName` | `str` | نام خانوادگی |
-| `fatherName` | `str` | نام پدر |
-| `gender` | `int` | جنسیت آقا=1 خانم=2 |
-| `alive` | `bool` | زنده بودن |
-| `imageBase64` | `str` | تصویر به فرمت base64 در صورت وجود |
+<div dir="rtl">
 
-**نکته:**
+**نکته:** این سرویس با مجوز به سازمان‌ها و شرکت‌ها ارائه می‌شود. فیلد `imageBase64` فقط در صورت وجود تصویر مقدار دارد.
 
-- این سرویس زمان‌بر است؛ در صورت نیاز مهلت را در همان فراخوانی تغییر دهید: `person_data(..., timeout=180)`.
+### تطبیق کد ملی با کارت بانکی — CardMatch
 
-### `CardMatch` — تطبیق کد ملی با کارت بانکی
+اطمینان از تعلق کارت بانکی به کد ملی مشتری.
 
-**کاربرد:** با وب سرویس تطبیق کد ملی با کارت بانکی می توانید از دریافت صحیح کارت ملی متعلق به مشتری مطمئن شوید
-
-**فایل:** [card_match.py](services/card_match.py) — **تابع:** `card_match()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
-| `birth_date` | `str` | بله | تاریخ تولد به فرمت : 1370/1/1 | `"1371/1/1"` |
-| `card_number` | `str` | بله | شماره کارت بانکی | `"6037990000000000"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `birth_date` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
+| `card_number` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import card_match
@@ -506,31 +500,35 @@ from apiir import card_match
 result = card_match("0010007700", "1371/1/1", "6037990000000000")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("تطابق دارد" if result["data"] else "تطابق ندارد")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### `CardMobileMatch` — تطبیق کارت بانکی با موبایل
+<div dir="rtl">
 
-**کاربرد:** با وب سرویس تطبیق موبایل با کارت بانکی می توانید از دریافت صحیح کارت ملی متعلق به مشتری مطمئن شوید
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-**فایل:** [card_mobile_match.py](services/card_mobile_match.py) — **تابع:** `card_mobile_match()`
+### تطبیق کارت بانکی با موبایل — CardMobileMatch
 
-**پارامترها:**
+اطمینان از تعلق کارت بانکی به شماره موبایل مشتری.
 
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `mobile` | `str` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
-| `card_number` | `str` | بله | شماره کارت بانکی | `"6037990000000000"` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `card_number` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import card_mobile_match
@@ -538,32 +536,36 @@ from apiir import card_mobile_match
 result = card_mobile_match("09120000000", "6037990000000000")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("تطابق دارد" if result["data"] else "تطابق ندارد")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### `IbanMatch` — تطبیق کد ملی با شبا
+<div dir="rtl">
 
-**کاربرد:** با وب سرویس استعلام تطبیق کد ملی با شبا می توانید مطمئن شوید که شبا دریافتی متعلق به کد ملی مشتری باشد
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-**فایل:** [iban_match.py](services/iban_match.py) — **تابع:** `iban_match()`
+### تطبیق کد ملی با شبا — IbanMatch
 
-**پارامترها:**
+اطمینان از تعلق شماره شبا به کد ملی مشتری.
 
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
-| `birth_date` | `str` | بله | تاریخ تولد به فرمت : 1370/1/1 | `"1371/1/1"` |
-| `iban` | `str` | بله | شماره شبا 26 رقمی به فرمت IR000000000000000000000000 | `"IR820540102680020817909002"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `birth_date` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
+| `iban` | رشته | بله | شماره شبا ۲۶ نویسه‌ای با پیشوند IR | `IR820540102680020817909002` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import iban_match
@@ -571,31 +573,33 @@ from apiir import iban_match
 result = iban_match("0010007700", "1371/1/1", "IR820540102680020817909002")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("تطابق دارد" if result["data"] else "تطابق ندارد")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### `IbanMatchPro` — تطبیق کد ملی با شبا پرو (سیاح)
+<div dir="rtl">
 
-**کاربرد:** سرویس تطبیق شماره شبا و کد ملی **بدون تاریخ تولد** امکان اعتبارسنجی مالک حساب بانکی را به‌صورت سریع و امن برای کسب‌وکارها فراهم می‌کند
+### تطبیق کد ملی با شبا پرو (سیاح) — IbanMatchPro
 
-**فایل:** [iban_match_pro.py](services/iban_match_pro.py) — **تابع:** `iban_match_pro()`
+تطبیق شبا با کد ملی بدون تاریخ تولد (سیاح).
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
-| `iban` | `str` | بله | شماره شبا 26 رقمی به فرمت IR000000000000000000000000 | `"IR820540102680020817909002"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `iban` | رشته | بله | شماره شبا ۲۶ نویسه‌ای با پیشوند IR | `IR820540102680020817909002` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import iban_match_pro
@@ -603,33 +607,33 @@ from apiir import iban_match_pro
 result = iban_match_pro("0010007700", "IR820540102680020817909002")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("تطابق دارد" if result["data"] else "تطابق ندارد")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### `Call` — وب سرویس تماس تلفنی
+<div dir="rtl">
 
-**کاربرد:** این وب سرویس برای برقراری تماس با مشتری است با این وب سرویس می توانید پیام های طولانی را از طریق تماس به مشتری اعلام کنید
+### وب سرویس تماس تلفنی — Call
 
-**فایل:** [call.py](services/call.py) — **تابع:** `call()`
+برقراری تماس تلفنی و پخش پیام صوتی برای فهرستی از شماره‌ها.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `voice_id` | `str` | بله | شناسه فایل صوتی | `"397FB7F7-38A5-4748-A72B-352FF36B0D71"` |
-| `numbers` | `list[str]` | بله | لیستی از شماره موبایل ها یا تلفن های ثابت | `["09120000000", "02112345678"]` |
+| `voice_id` | رشته | بله | شناسه فایل صوتی | `397FB7F7-38A5-4748-A72B-352FF36B0D71` |
+| `numbers` | فهرست رشته‌ها | بله | فهرست شماره‌های موبایل یا تلفن ثابت | <code dir="ltr">["09120000000", "02112345678"]</code> |
 
-**مهلت پیش‌فرض:** ۱۲۰ ثانیه — ارسال گروهی تماس به فهرستی از شماره‌ها
-
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import call
@@ -637,35 +641,35 @@ from apiir import call
 result = call("397FB7F7-38A5-4748-A72B-352FF36B0D71", ["09120000000", "02112345678"])
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("تماس ثبت شد" if result["data"] else "تماس ثبت نشد")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:**
+<div dir="rtl">
 
-- این سرویس زمان‌بر است؛ در صورت نیاز مهلت را در همان فراخوانی تغییر دهید: `call(..., timeout=180)`.
+**نکته:** این سرویس تماس واقعی برقرار می‌کند.
 
-### `CallOTP` — وب سرویس OTP تلفنی
+### وب سرویس OTP تلفنی — CallOTP
 
-**کاربرد:** نرخ ارسال پیامک با خط خدماتی از بهترین شبکه پیامکی کمتر 95%است برای همین شرکت هایی مثل دیجیکالا و بانی مد ارسال کد تلفنی را به عنوان پشتیبان پیامک پیاده سازی کردند
+اعلام کد یک‌بارمصرف از طریق تماس تلفنی، پشتیبان پیامک.
 
-**فایل:** [call_otp.py](services/call_otp.py) — **تابع:** `call_otp()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `code` | `str` | بله | کد یکبار مصرف یا OTP | `"12345"` |
-| `number` | `str` | بله | شماره موبایل 09121112222 یا تلفن ثابت به فرمت 02122228888 | `"09121112222"` |
+| `code` | رشته | بله | کد یک‌بارمصرف | `12345` |
+| `number` | رشته | بله | شماره موبایل یا تلفن ثابت | `09121112222` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import call_otp
@@ -673,31 +677,35 @@ from apiir import call_otp
 result = call_otp("12345", "09121112222")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("تماس ثبت شد" if result["data"] else "تماس ثبت نشد")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### `CallOTPalt` — وب سرویس OTP تلفنی alt
+<div dir="rtl">
 
-**کاربرد:** تماس با قابلیت هایی که دارد به عنوان گزینه پشتیبان برای پیامک نیز می باشد
+**نکته:** این سرویس تماس واقعی برقرار می‌کند. قالب شماره: موبایل `09121112222` یا تلفن ثابت `02122228888`.
 
-**فایل:** [call_otp_alt.py](services/call_otp_alt.py) — **تابع:** `call_otp_alt()`
+### وب سرویس OTP تلفنی alt — CallOTPalt
 
-**پارامترها:**
+اعلام کد یک‌بارمصرف با تماس تلفنی روی شبکه‌ی مجزا، پشتیبان CallOTP.
 
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `code` | `str` | بله | کد یکبار مصرف یا OTP | `"1234"` |
-| `number` | `str` | بله | شماره موبایل 09121112222 یا تلفن ثابت به فرمت 02122228888 | `"09121112222"` |
+| `code` | رشته | بله | کد یک‌بارمصرف | `1234` |
+| `number` | رشته | بله | شماره موبایل یا تلفن ثابت | `09121112222` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import call_otp_alt
@@ -705,32 +713,36 @@ from apiir import call_otp_alt
 result = call_otp_alt("1234", "09121112222")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("تماس ثبت شد" if result["data"] else "تماس ثبت نشد")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### `SmsOTP` — وب سرویس OTP پیامکی
+<div dir="rtl">
 
-**کاربرد:** برای ارسال کد یا رمز پیامکی به تمامی شماره ها دیگه به خط خدماتی یا خرید پنل پیامکی نیازی ندارید
+**نکته:** این سرویس تماس واقعی برقرار می‌کند. شبکه‌ی آن از `CallOTP` مجزا است.
 
-**فایل:** [sms_otp.py](services/sms_otp.py) — **تابع:** `sms_otp()`
+### وب سرویس OTP پیامکی — SmsOTP
 
-**پارامترها:**
+ارسال کد یا رمز یک‌بارمصرف پیامکی به تمامی شماره‌ها.
 
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `code` | `str` | بله | کد یا OTP | `"123456"` |
-| `mobile` | `str` | بله | موبایل به فرمت 09121112222 | `"09120000000"` |
-| `template` | `int` | خیر | کد=0 کد ورود=1 کد تایید=2 رمز=3 رمز ورود=4  و برای افزودن نام به انتها پیامک به پشتیبانی پیام دهید | `1` |
+| `code` | رشته | بله | کد یا رمز | `123456` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `template` | عدد صحیح | خیر | قالب پیامک؛ مقدارها در نکته آمده است | `1` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import sms_otp
@@ -738,125 +750,97 @@ from apiir import sms_otp
 result = sms_otp("123456", "09120000000")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("ارسال شد" if result["data"] else "ارسال نشد")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:**
+<div dir="rtl">
 
-- پارامتر `template` اختیاری است و پیش‌فرض آن `1` است؛ فقط در صورت نیاز مقدار دهید.
+**نکته:** این سرویس پیامک واقعی ارسال می‌کند. مقدارهای `template`: کد = ۰، کد ورود = ۱، کد تایید = ۲، رمز = ۳ و رمز ورود = ۴. برای افزودن خودکار نام کسب‌وکار به پایان پیامک، احراز سطح ۱ را با اینماد انجام دهید یا تیکت پشتیبانی ثبت کنید.
 
-### `SendSms` — ارسال پیامک خدماتی
+### ارسال پیامک خدماتی — SendSms
 
-**کاربرد:** این وب سرویس برای ارسال انواع پیامک به تمامی شماره ها با خط اختصاصی و خدماتی می باشد
+ارسال انواع پیامک با خط اختصاصی و خدماتی به فهرستی از شماره‌ها.
 
-**فایل:** [send_sms.py](services/send_sms.py) — **تابع:** `send_sms()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `message` | `str` | بله | متن پیامک | `"کاربر گرامی بسته شما با شماره 1828772 به پست ارسال شد"` |
-| `mobiles` | `list[str]` | بله | موبابل ها به صورت لیست | `["09120001111", "09120002222"]` |
+| `message` | رشته | بله | متن پیامک | `بسته شما ارسال شد` |
+| `mobiles` | فهرست رشته‌ها | بله | فهرست شماره‌های موبایل | <code dir="ltr">["09120001111", "09120002222"]</code> |
 
-**مهلت پیش‌فرض:** ۱۲۰ ثانیه — ارسال گروهی پیامک به فهرستی از شماره‌ها
-
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import send_sms
 
-result = send_sms("کاربر گرامی بسته شما با شماره 1828772 به پست ارسال شد", ["09120001111", "09120002222"])
+result = send_sms("بسته شما ارسال شد", ["09120001111", "09120002222"])
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"])
 ```
 
-**نمونه‌ی `data`** (نوع: `int`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
-0
+1
 ```
 
-**نکته:**
+<div dir="rtl">
 
-- این سرویس زمان‌بر است؛ در صورت نیاز مهلت را در همان فراخوانی تغییر دهید: `send_sms(..., timeout=180)`.
+**نکته:** این سرویس پیامک واقعی ارسال می‌کند. متن فارسی بدون تغییر ارسال می‌شود.
 
-### `VideoVerifySpeechText` — دریافت متن تصادفی ورودی احراز ویدئویی
+### احراز ویدئویی بایومتریک — VideoVerify
 
-**کاربرد:** این سرویس با هر بار اجرا متنی تصاوفی جهت خواندن در احراز ویدئویی تولید می کند
+احراز هویت بایومتریک ویدئویی با تطبیق چهره، زنده‌سنجی و گفتار.
 
-**فایل:** [video_verify_speech_text.py](services/video_verify_speech_text.py) — **تابع:** `video_verify_speech_text()`
-
-**پارامترها:** این سرویس ورودی ندارد.
-
-**نمونه کد:**
-
-```python
-from apiir import video_verify_speech_text
-
-result = video_verify_speech_text()
-
-if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
-```
-
-**نمونه‌ی `data`** (نوع: `str`):
-
-```json
-"..."
-```
-
-**نکته:**
-
-- این سرویس ورودی ندارد؛ تابع بدون آرگومان فراخوانی می‌شود و بدنه‌ی `{}` ارسال می‌گردد.
-
-### `VideoVerify` — احراز ویدئویی بایومتریک
-
-**کاربرد:** احراز هویت بایومتریک +Live، نوعی احراز بایومتریک ویدئویی است که فیلم کوتاه از چهره فرد گرفته شده و با اطلاعات هویتی و تصویر کارت ملی وی مقایسه می گردد و در نهایت تطبیق انها اعلام می شود و زنده سنجی …
-
-**فایل:** [video_verify.py](services/video_verify.py) — **تابع:** `video_verify()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
-| `birth_date` | `str` | بله | تاریخ تولد به فرمت : 1370/1/1 | `"1371/1/1"` |
-| `serial_number` | `str` | بله | سریال پشت کارت ملی یا رهیگیری رسید کارت ملی | `"i1R8389398"` |
-| `video_base64` | `str` | بله | ویدئوی سلفی کاربر به صورت بیس64 و حداکثر 5مگابایت | `"iVBORw0KGgoAAAANSUhEUgAA..."` |
-| `speech_text` | `str` | بله | متنی تصادفی که فرد در زمان ضبط می خواند و از متد VideoSpeechText دریافت کنید | `"بهار فصل شگوفه هاست"` |
-| `matching_threshold` | `int` | خیر | حد آستانه تطبیق چهره | `80` |
-| `liveness_threshold` | `int` | خیر | حد آستانه زنده سنجی | `80` |
-| `speech_threshold` | `int` | خیر | حد آستانه تطبیق گفتار | `50` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `birth_date` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
+| `serial_number` | رشته | بله | سریال پشت کارت ملی یا کد رهگیری رسید آن؛ دست‌کم ۵ نویسه | `i1R8389398` |
+| `video_base64` | رشته | بله | ویدئوی سلفی با قالب Base64، حداکثر ۵ مگابایت | `Base64` |
+| `speech_text` | رشته | بله | متنی که کاربر هنگام ضبط ویدئو می‌خواند؛ دست‌کم ۱۰ نویسه | `بهار فصل شگوفه هاست` |
+| `matching_threshold` | عدد صحیح | خیر | حد آستانه‌ی تطبیق چهره | `80` |
+| `liveness_threshold` | عدد صحیح | خیر | حد آستانه‌ی زنده‌سنجی | `80` |
+| `speech_threshold` | عدد صحیح | خیر | حد آستانه‌ی تطبیق گفتار | `50` |
 
-**مهلت پیش‌فرض:** ۱۲۰ ثانیه — ارسال ویدئوی Base64 تا ۵ مگابایت و پردازش بایومتریک زمان‌بر
-
-**نمونه کد:**
+</div>
 
 ```python
+import base64
+from pathlib import Path
 from apiir import video_verify
 
-result = video_verify("0010007700", "1371/1/1", "i1R8389398", "iVBORw0KGgoAAAANSUhEUgAA...", "بهار فصل شگوفه هاست")
+video = base64.b64encode(Path("selfie.mp4").read_bytes()).decode()
+result = video_verify("0010007700", "1371/1/1", "i1R8389398", video, "بهار فصل شگوفه هاست")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["isPassed"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -870,44 +854,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `matchingScore` | `int` | میزان تطبیق چهره |
-| `isMatch` | `bool` | تطبیق |
-| `livenessScore` | `int` | میزان تطبیق زنده سنجی |
-| `isLiveness` | `bool` | زنده بودن |
-| `speechScore` | `int` | میزان تطبیق گفتار |
-| `isSpeechMatched` | `bool` | تطبیق گفتار |
-| `isPassed` | `bool` | نتیجه نهایی |
+<div dir="rtl">
 
-**نکته:**
+**نکته:** سه حد آستانه اختیاری‌اند و بدون مقدار ارسال نمی‌شوند.
 
-- پارامتر `matching_threshold` اختیاری است و پیش‌فرض آن `80` است؛ فقط در صورت نیاز مقدار دهید.
-- پارامتر `liveness_threshold` اختیاری است و پیش‌فرض آن `80` است؛ فقط در صورت نیاز مقدار دهید.
-- پارامتر `speech_threshold` اختیاری است و پیش‌فرض آن `50` است؛ فقط در صورت نیاز مقدار دهید.
-- این سرویس زمان‌بر است؛ در صورت نیاز مهلت را در همان فراخوانی تغییر دهید: `video_verify(..., timeout=180)`.
-- برای تبدیل فایل ویدئو به Base64 از کتابخانه‌ی استاندارد استفاده کنید:
+### استعلام دارنده اینماد — Enamad
 
-```python
-import base64
+استعلام وضعیت نماد اعتماد الکترونیکی یک وب‌سایت.
 
-with open("selfie.mp4", "rb") as f:
-    video_base64 = base64.b64encode(f.read()).decode("ascii")
-```
-
-### `Enamad` — استعلام دارنده اینماد
-
-**کاربرد:** با این وب سرویس می توانید وضعیت نماد اعتماد یک وب سایت را استعلام کنید
-
-**فایل:** [enamad.py](services/enamad.py) — **تابع:** `enamad()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `domain` | `str` | بله | نام دامنه | `"mci.ir"` |
+| `domain` | رشته | بله | نام دامنه | `mci.ir` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import enamad
@@ -915,12 +874,16 @@ from apiir import enamad
 result = enamad("mci.ir")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["title"], result["data"]["expDate"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -934,29 +897,58 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `domain` | `str` | — |
-| `title` | `str` | — |
-| `province` | `str` | — |
-| `city` | `str` | — |
-| `star` | `int` | — |
-| `addDate` | `str` | — |
-| `expDate` | `str` | — |
+<div dir="rtl">
 
-### `IsHoliday` — استعلام تعطیلی امروز
+**نکته:** نام دامنه را بدون <code dir="ltr">http://</code> و `www` بنویسید.
 
-**کاربرد:** این وب سرویس وضعیت تعطیل بودن امروز را تعیین می کند و برای اجرا یا توقف برخی سرویس ها در روز های تعطیل کاربرد دارد
+### استعلام معافیت تحصیلی — EducationalExemption
 
-**فایل:** [is_holiday.py](services/is_holiday.py) — **تابع:** `is_holiday()`
+استعلام وضعیت معافیت تحصیلی و تاریخ شروع و پایان آن.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `weekend` | `bool` | خیر | تعطیلات آخر هفته هم لحاظ شود؟ | `true` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
 
-**نمونه کد:**
+</div>
+
+```python
+from apiir import educational_exemption
+
+result = educational_exemption("0010007700")
+
+if not result["success"]:
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["requestStatusDescription"], result["data"]["exemptionEndDate"], sep=" | ")
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "requestStatusCode": "1",
+  "requestStatusDescription": "دارای معافیت تحصیلی",
+  "educationStartDate": "1400/07/01",
+  "exemptionEndDate": "1404/06/31",
+  "graduationEndDate": "1404/04/31"
+}
+```
+
+<div dir="rtl">
+
+### استعلام تعطیلی امروز — IsHoliday
+
+تعیین تعطیل بودن امروز برای اجرا یا توقف سرویس‌ها.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `weekend` | بولی | خیر | تعطیلات آخر هفته هم در نظر گرفته شود | `true` |
+
+</div>
 
 ```python
 from apiir import is_holiday
@@ -964,30 +956,125 @@ from apiir import is_holiday
 result = is_holiday()
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("امروز تعطیل است" if result["data"] else "امروز تعطیل نیست")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:**
+<div dir="rtl">
 
-- پارامتر `weekend` اختیاری است و پیش‌فرض آن `True` است؛ فقط در صورت نیاز مقدار دهید.
+### سرویس رمز OTP دریافت مشخصات و مدل خودرو — VehicleInfoOtp
 
-### `Wallpaper` — وب سرویس بگراند پویا برنامه
+ارسال کد یک‌بارمصرف به مالک خودرو، پیش‌نیاز `VehicleInfo`.
 
-**کاربرد:** این وب سرویس به صورت روزانه تصاویر بک گراند جدیدی از سراسر جهان به شما نمایش می دهد که می تواند محیط نرم افزار و سایت شما را جذاب کند
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `national_code` | رشته | بله | کد ملی مالک خودرو | `0012345678` |
+| `card_number` | رشته | بله | شماره بارکد پشت کارت خودرو | `123456789` |
+| `document_number` | رشته | بله | شماره سند خودرو | `متن خالی` |
 
-**فایل:** [wallpaper.py](services/wallpaper.py) — **تابع:** `wallpaper()`
+</div>
 
-**پارامترها:** این سرویس ورودی ندارد.
+```python
+from apiir import vehicle_info_otp
 
-**نمونه کد:**
+result = vehicle_info_otp("0012345678", "123456789", "")
+
+if not result["success"]:
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("کد برای مالک خودرو ارسال شد")
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{}
+```
+
+<div dir="rtl">
+
+**نکته:** کد یک‌بارمصرف واقعی برای مالک خودرو ارسال می‌شود. یکی از دو مقدار شماره کارت یا شماره سند کافی است؛ برای دیگری متن خالی بفرستید. سپس کد را در `VehicleInfo` به کار ببرید.
+
+### احراز مالکیت و مشخصات و مدل خودرو — VehicleInfo
+
+استعلام مدل، سیستم، کاربری و رنگ خودرو با کد یک‌بارمصرف مالک.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `otp_code` | رشته | بله | کد یک‌بارمصرفی که `VehicleInfoOtp` برای مالک فرستاده است | `12345` |
+
+</div>
+
+```python
+from apiir import vehicle_info
+
+result = vehicle_info("0010007700", "12345")
+
+if not result["success"]:
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["model"])
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "model": "1400",
+  "tip": {
+    "code": "101",
+    "description": "TU5"
+  },
+  "system": {
+    "code": "12",
+    "description": "پژو"
+  },
+  "usage": {
+    "code": "1",
+    "description": "شخصی"
+  },
+  "subUsage": {
+    "code": "1",
+    "description": "سواری"
+  },
+  "color": {
+    "code": "1",
+    "description": "سفید"
+  }
+}
+```
+
+<div dir="rtl">
+
+**نکته:** ابتدا `VehicleInfoOtp` را فراخوانی کنید تا کد برای مالک خودرو ارسال شود.
+
+### وب سرویس بگراند پویا برنامه — Wallpaper
+
+دریافت روزانه‌ی تصویر پس‌زمینه‌ی جدید برای نرم‌افزار یا سایت.
+
+این سرویس ورودی ندارد.
+
+</div>
 
 ```python
 from apiir import wallpaper
@@ -995,34 +1082,32 @@ from apiir import wallpaper
 result = wallpaper()
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"])
 ```
 
-**نمونه‌ی `data`** (نوع: `str`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 "..."
 ```
 
-**نکته:**
+<div dir="rtl">
 
-- این سرویس ورودی ندارد؛ تابع بدون آرگومان فراخوانی می‌شود و بدنه‌ی `{}` ارسال می‌گردد.
+### وب سرویس تشخیص موقعیت IP — IPLocation
 
-### `IPLocation` — وب سرویس تشخیص موقعیت IP
+دریافت موقعیت جغرافیایی یک IP.
 
-**کاربرد:** لوکیشن یک IP را بر می گرداند
-
-**فایل:** [ip_location.py](services/ip_location.py) — **تابع:** `ip_location()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `ip` | `str` | بله | آی پی ورژن 4 | `"5.212.154.19"` |
+| `ip` | رشته | بله | نشانی IP نسخه‌ی ۴ | `5.212.154.19` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import ip_location
@@ -1030,12 +1115,16 @@ from apiir import ip_location
 result = ip_location("5.212.154.19")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["country"], result["data"]["city"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1056,36 +1145,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `query` | `str` | آی پی استعلام شده |
-| `status` | `str` | وضعیت |
-| `country` | `str` | کشور |
-| `countryCode` | `str` | کد کشور |
-| `region` | `str` | کد منطقه |
-| `regionName` | `str` | نام منطقه |
-| `city` | `str` | شهر |
-| `zip` | `str` | کد پستی |
-| `lat` | `float` | طول جغرافیایی |
-| `lon` | `float` | عرض جغرافیایی |
-| `timezone` | `str` | منطقه |
-| `isp` | `str` | آی اس پی |
-| `org` | `str` | سازمان |
-| `as` | `str` | شناسه بین‌المللی سیستم شبکه |
+<div dir="rtl">
 
-### `CheckEmail` — اعتبار سنجی ایمیل
+### اعتبار سنجی ایمیل — CheckEmail
 
-**کاربرد:** این وب سرویس صحت آدرس و فعال بودن یک ایمیل را استعلام می نماید
+استعلام صحت آدرس و فعال بودن یک ایمیل.
 
-**فایل:** [check_email.py](services/check_email.py) — **تابع:** `check_email()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `email` | `str` | بله | ایمیل | `"info@api.ir"` |
+| `email` | رشته | بله | نشانی ایمیل | `info@api.ir` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import check_email
@@ -1093,30 +1163,32 @@ from apiir import check_email
 result = check_email("info@api.ir")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("ایمیل معتبر است" if result["data"] else "ایمیل معتبر نیست")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### `IPIsIran` — وب سرویس تشخیص IP ایرانی
+<div dir="rtl">
 
-**کاربرد:** ایرانی بودن IP کاربر را مشخص می کند
+### وب سرویس تشخیص IP ایرانی — IPIsIran
 
-**فایل:** [ip_is_iran.py](services/ip_is_iran.py) — **تابع:** `ip_is_iran()`
+تشخیص ایرانی بودن IP کاربر.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `ip` | `str` | بله | آی پی ورژن 4 | `"192.168.1.1"` |
+| `ip` | رشته | بله | نشانی IP نسخه‌ی ۴ | `192.168.1.1` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import ip_is_iran
@@ -1124,26 +1196,30 @@ from apiir import ip_is_iran
 result = ip_is_iran("192.168.1.1")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("آی‌پی ایرانی است" if result["data"] else "آی‌پی ایرانی نیست")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### `MyIP` — وب سرویس دریافت IP برنامه (کلاینت)
+<div dir="rtl">
 
-**کاربرد:** شناسه IP شما را بر می گرداند و برای بررسی اتصال به اینترنت و تنظیمات دیگر کاربرد دارد و یا محدودیت IP روی کلید ها کاربرد دارد
+### وب سرویس دریافت IP برنامه (کلاینت) — MyIP
 
-**فایل:** [my_ip.py](services/my_ip.py) — **تابع:** `my_ip()`
+دریافت IP برنامه برای بررسی اتصال و تنظیم محدودیت IP کلیدها.
 
-**پارامترها:** این سرویس ورودی ندارد.
+این سرویس ورودی ندارد.
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import my_ip
@@ -1151,35 +1227,35 @@ from apiir import my_ip
 result = my_ip()
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"])
 ```
 
-**نمونه‌ی `data`** (نوع: `str`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
-"..."
+"5.212.154.19"
 ```
 
-**نکته:**
+<div dir="rtl">
 
-- این سرویس ورودی ندارد؛ تابع بدون آرگومان فراخوانی می‌شود و بدنه‌ی `{}` ارسال می‌گردد.
+**نکته:** از این مقدار برای تنظیم «محدودیت IP» کلید در پنل استفاده کنید.
 
-### `BankAccountInfo` — استعلام شبا با شماره حساب
+### استعلام شبا با شماره حساب — BankAccountInfo
 
-**کاربرد:** این وب سرویس شماره حساب بانکی را استعلام کرده و شماره شبا را متعلق به آن حساب را ارائه می دهد
+استعلام شماره شبای متعلق به یک شماره حساب بانکی.
 
-**فایل:** [bank_account_info.py](services/bank_account_info.py) — **تابع:** `bank_account_info()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `account_number` | `str` | بله | شماره حساب بانکی | `"3022.100.18878774.1"` |
-| `bank_code` | `str` | خیر | مرکزی=010 صنعت‌ومعدن=011 ملت=012 رفاه=013 مسکن=014 سپه=015 کشاورزی=016 ملی=017 تجارت=018 صادرات=019 توسعه‌صادرات=020 پست‌بانک=021 توسعه‌تعاون=022 کارآفرین=053 پارسیان=054 اقتصادنوین=055 سامان=056 پاسارگاد=057 سرمایه=058 سینا=059 مهرایران=060 شهر=061 آینده=062 گردشگری=064 دی=066 ایران‌زمین=069 رسالت=070 ملل=075 خاورمیانه=080 | `"012"` |
+| `account_number` | رشته | بله | شماره حساب بانکی | `3022.100.18878774.1` |
+| `bank_code` | رشته | خیر | کد سه‌رقمی بانک؛ فهرست کدها در نکته آمده است | `012` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import bank_account_info
@@ -1187,47 +1263,40 @@ from apiir import bank_account_info
 result = bank_account_info("3022.100.18878774.1")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["iban"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "iban": "IR820540102680020817909002",
   "active": true,
   "owners": [
-    "مالک ۱",
-    "مالک ۲"
+    "..."
   ]
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `iban` | `str` | شماره شبا |
-| `active` | `bool` | وضعیت فعال بودن |
-| `owners` | `list[str]` | مالک کارت |
+<div dir="rtl">
 
-**نکته:**
+**نکته:** کد بانک‌ها: مرکزی 010، صنعت و معدن 011، ملت 012، رفاه 013، مسکن 014، سپه 015، کشاورزی 016، ملی 017، تجارت 018، صادرات 019، توسعه صادرات 020، پست بانک 021، توسعه تعاون 022، کارآفرین 053، پارسیان 054، اقتصاد نوین 055، سامان 056، پاسارگاد 057، سرمایه 058، سینا 059، مهر ایران 060، شهر 061، آینده 062، گردشگری 064، دی 066، ایران زمین 069، رسالت 070، ملل 075 و خاورمیانه 080.
 
-- پارامتر `bank_code` اختیاری است؛ اگر مقدار ندهید در بدنه‌ی درخواست ارسال نمی‌شود.
+### استعلام مشخصات کارت بانکی — BankCardInfo
 
-### `BankCardInfo` — استعلام مشخصات کارت بانکی
+استعلام نام دارنده، شماره شبا و شماره حساب از شماره کارت.
 
-**کاربرد:** با این وب سرویس می توانید از طریق شماره کارت، نام دارنده کارت + شماره شبا + شماره حساب را استعلام نمایید
-
-**فایل:** [bank_card_info.py](services/bank_card_info.py) — **تابع:** `bank_card_info()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `card_number` | `str` | بله | شماره کارت | `"6037990000000000"` |
+| `card_number` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import bank_card_info
@@ -1235,12 +1304,16 @@ from apiir import bank_card_info
 result = bank_card_info("6037990000000000")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["name"], result["data"]["iban"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1250,25 +1323,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `name` | `str` | نام کارت |
-| `iban` | `str` | شماره شبا |
-| `accountNumber` | `str` | شماره حساب |
+<div dir="rtl">
 
-### `CardInfo` — استعلام نام مالک کارت بانکی
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-**کاربرد:** با این وب سرویس می توانید نام صاحب یک کارت بانکی را استعلام نمایید
+### استعلام نام مالک کارت بانکی — CardInfo
 
-**فایل:** [card_info.py](services/card_info.py) — **تابع:** `card_info()`
+استعلام نام صاحب یک کارت بانکی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `card_number` | `str` | بله | شماره کارت بانکی | `"6037990000000000"` |
+| `card_number` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import card_info
@@ -1276,12 +1343,16 @@ from apiir import card_info
 result = card_info("6037990000000000")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["name"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1289,23 +1360,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `name` | `str` | نام کارت |
+<div dir="rtl">
 
-### `CardToIban` — سرویس تبدیل کارت به شبا
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-**کاربرد:** با این وب سرویس می توانید مشخصات شبا یک کارت بانکی را دریافت نمایید
+### سرویس تبدیل کارت به شبا — CardToIban
 
-**فایل:** [card_to_iban.py](services/card_to_iban.py) — **تابع:** `card_to_iban()`
+دریافت مشخصات شبای یک کارت بانکی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `card_number` | `str` | بله | — | `"6037990000000000"` |
+| `card_number` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import card_to_iban
@@ -1313,12 +1380,16 @@ from apiir import card_to_iban
 result = card_to_iban("6037990000000000")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["iban"], result["data"]["bankName"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1328,25 +1399,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `name` | `str` | نام |
-| `iban` | `str` | شبا |
-| `bankName` | `str` | نام بانک |
+<div dir="rtl">
 
-### `IbanInfo` — استعلام نام دارنده شبا
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-**کاربرد:** با این وب سرویس می توانید نام شخص و نام بانک و وضعیت فعال بودن شبا بانکی را استعلام نمایید
+### استعلام نام دارنده شبا — IbanInfo
 
-**فایل:** [iban_info.py](services/iban_info.py) — **تابع:** `iban_info()`
+استعلام نام شخص، نام بانک و فعال بودن شبا.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `iban` | `str` | بله | شماره شبا 26 رقمی به فرمت IR000000000000000000000000 | `"IR820540102680020817909002"` |
+| `iban` | رشته | بله | شماره شبا ۲۶ نویسه‌ای با پیشوند IR | `IR820540102680020817909002` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import iban_info
@@ -1354,12 +1419,16 @@ from apiir import iban_info
 result = iban_info("IR820540102680020817909002")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["name"], result["data"]["bankName"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1369,25 +1438,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `name` | `str` | نام |
-| `bankName` | `str` | نام بانک |
-| `active` | `bool` | فعال  است؟ |
+<div dir="rtl">
 
-### `CompanyInfo` — استعلام شخص حقوقی
+### استعلام شخص حقوقی — CompanyInfo
 
-**کاربرد:** این وب سرویس با دریافت شناسه ملی، اطلاعات ثبتی آن شخص حقوقی ( شرکت یا موسسه یا سازمان) را استعلام می نماید
+استعلام اطلاعات ثبتی شخص حقوقی با شناسه ملی.
 
-**فایل:** [company_info.py](services/company_info.py) — **تابع:** `company_info()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_id` | `str` | بله | شناسه ملی شرکت | `"14007650912"` |
+| `national_id` | رشته | بله | شناسه ملی شرکت | `14007650912` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import company_info
@@ -1395,16 +1456,20 @@ from apiir import company_info
 result = company_info("14007650912")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["name"], result["data"]["registerDate"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "companyType": "شركت سهامي خاص",
+  "companyType": "شرکت سهامی خاص",
   "name": "شرکت نمونه",
   "nationalID": 14000567890,
   "registerNumber": 12345,
@@ -1418,33 +1483,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `companyType` | `str` | نوع شرکت |
-| `name` | `str` | نام شرکت |
-| `nationalID` | `int` | شناسه ملی |
-| `registerNumber` | `int` | شماره ثبت |
-| `registerDate` | `str` | تاریخ ثبت |
-| `active` | `bool` | وضعیت فعال بودن |
-| `address` | `str` | آدرس ثبتی |
-| `postalCode` | `str` | کد پستی |
-| `province` | `str` | استان |
-| `city` | `str` | شهر |
-| `endDate` | `str` | تاریخ انحلال |
+<div dir="rtl">
 
-### `CompanyMembers` — استعلام اعضای هیئت مدیره
+### استعلام اعضای هیئت مدیره — CompanyMembers
 
-**کاربرد:** فهرست اعضای هیئت مدیره یک شرکت یا سازمان را همراه با اطلاعات مربوط به سمت‌ها و وضعیت آنها ارائه می‌دهد
+فهرست اعضای هیئت مدیره و سهامداران شرکت با سمت‌ها.
 
-**فایل:** [company_members.py](services/company_members.py) — **تابع:** `company_members()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_id` | `str` | بله | شناسه ملی شرکت | `"14007650912"` |
+| `national_id` | رشته | بله | شناسه ملی شرکت | `14007650912` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import company_members
@@ -1452,12 +1501,17 @@ from apiir import company_members
 result = company_members("14007650912")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+for item in result["data"]["boardMembers"] or []:
+    print(item["roleName"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1481,24 +1535,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `boardMembers` | `list[dict]` | اعضاء شرکت |
-| `shareHolders` | `list[dict]` | سهامدار |
+<div dir="rtl">
 
-### `CompanyNewspapers` — استعلام اگهی های روزنامه رسمی
+### استعلام اگهی های روزنامه رسمی — CompanyNewspapers
 
-**کاربرد:** این وب سرویس اطلاعات آگهی‌های منتشر شده در روزنامه‌های رسمی و محلی شرکت ها استعلام می نماید
+استعلام آگهی‌های منتشرشده‌ی شرکت در روزنامه‌های رسمی.
 
-**فایل:** [company_newspapers.py](services/company_newspapers.py) — **تابع:** `company_newspapers()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_id` | `str` | بله | شناسه ملی شرکت | `"14007650912"` |
+| `national_id` | رشته | بله | شناسه ملی شرکت | `14007650912` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import company_newspapers
@@ -1506,12 +1553,17 @@ from apiir import company_newspapers
 result = company_newspapers("14007650912")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+for item in result["data"] or []:
+    print(item["title"])
 ```
 
-**نمونه‌ی `data`** (نوع: `list[dict]`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 [
@@ -1531,33 +1583,19 @@ else:
 ]
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `newsID` | `int` | شناسه |
-| `title` | `str` | عنوان |
-| `nationalID` | `str` | شناسه ملی |
-| `description` | `str` | متن روزنامه |
-| `capital` | `int` | مقدار افزایش/کاهش سرمایه |
-| `publicationDate` | `str` | تاریخ انتشار |
-| `number` | `str` | شماره روزنامه |
-| `city` | `str` | شهر روزنامه |
-| `page` | `int` | صفحه روزنامه |
-| `letterDate` | `str` | تاریخ نامه |
-| `letterNumber` | `str` | شماره نامه |
+<div dir="rtl">
 
-### `CompanySignatories` — استعلام صاحبین حق امضا شرکت‌ها
+**نکته:** فهرست ممکن است خالی باشد.
 
-**کاربرد:** تایید قرارداد ها و امضاء اسناد تنها توسط امضاء دار معتبر است
+### استعلام صاحبین حق امضا شرکت‌ها — CompanySignatories
 
-**فایل:** [company_signatories.py](services/company_signatories.py) — **تابع:** `company_signatories()`
+فهرست صاحبان حق امضای شرکت طبق روزنامه رسمی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_id` | `str` | بله | شناسه ملی شرکت | `"14000567890"` |
+| `national_id` | رشته | بله | شناسه ملی شرکت | `14000567890` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import company_signatories
@@ -1565,12 +1603,16 @@ from apiir import company_signatories
 result = company_signatories("14000567890")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["title"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1623,29 +1665,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `allowedTopics` | `str` | موضوعات مجاز |
-| `signholders` | `dict` | صاحبان امضای مجاز اجباری و معمولی |
-| `signatureFullText` | `str` | متن کامل اگهی |
-| `newspaperDate` | `str` | تاریخ روزنامه |
-| `newsletterDate` | `str` | تاریخ نامه |
-| `title` | `str` | نام شرکت |
-| `boardMembers` | `list[dict]` | لیست اعضا سهام داران |
+<div dir="rtl">
 
-### `TaxRecords` — استعلام پرونده ها مالیاتی
+### استعلام پرونده ها مالیاتی — TaxRecords
 
-**کاربرد:** با استفاده از این سرویس می توانید پرونده یا پرونده های مالیاتی و وضعیت ثبت نام اشخاص حقیقی یا حقوقی را استعلام بگیرید
+استعلام پرونده‌های مالیاتی و وضعیت ثبت‌نام اشخاص حقیقی و حقوقی.
 
-**فایل:** [tax_records.py](services/tax_records.py) — **تابع:** `tax_records()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `inquiry_code` | `str` | بله | شماره ملی حقیقی/ شناسه ملی حقوقی/ شماره فراگیر/ شماره رهگیری/ شماره اقتصادی | `"14007650912"` |
+| `inquiry_code` | رشته | بله | شماره ملی، شناسه ملی، شماره فراگیر، شماره رهگیری یا شماره اقتصادی | `14007650912` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import tax_records
@@ -1653,12 +1683,17 @@ from apiir import tax_records
 result = tax_records("14007650912")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+for item in result["data"]["records"] or []:
+    print(item["name"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1673,24 +1708,18 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `records` | `list[dict]` | لیست پرونده ها |
+<div dir="rtl">
 
-### `GeoToAddress` — تبدیل لوکیشن به آدرس
+### تبدیل لوکیشن به آدرس — GeoToAddress
 
-**کاربرد:** این وب سرویس با دریافت مختصات نقطه Latitude و Longitude آدرس را بر می گرداند
+تبدیل مختصات جغرافیایی به استان، شهر و آدرس.
 
-**فایل:** [geo_to_address.py](services/geo_to_address.py) — **تابع:** `geo_to_address()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `latitude` | `float` | بله | طول جغرافیایی | `35.6892` |
-| `longitude` | `float` | بله | عرض جغرافیایی | `51.389` |
+| `latitude` | عدد اعشاری | بله | مختصات Latitude | `35.6892` |
+| `longitude` | عدد اعشاری | بله | مختصات Longitude | `51.389` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import geo_to_address
@@ -1698,12 +1727,16 @@ from apiir import geo_to_address
 result = geo_to_address(35.6892, 51.389)
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["city"], result["data"]["address"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1713,25 +1746,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `province` | `str` | استان |
-| `city` | `str` | شهر |
-| `address` | `str` | آدرس |
+<div dir="rtl">
 
-### `PostalCodeInfo` — سرویس استعلام کدپستی
+### سرویس استعلام کدپستی — PostalCodeInfo
 
-**کاربرد:** با این وب سرویس می توانید با داشتن کد پستی آدرس دقیق آن را از پست استعلام کنید
+استعلام آدرس دقیق یک کد پستی از پست.
 
-**فایل:** [postal_code_info.py](services/postal_code_info.py) — **تابع:** `postal_code_info()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `postal_code` | `str` | بله | کد پستی | `"1234567890"` |
+| `postal_code` | رشته | بله | کد پستی ۱۰ رقمی | `1234567890` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import postal_code_info
@@ -1739,12 +1764,16 @@ from apiir import postal_code_info
 result = postal_code_info("1234567890")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["address"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1763,34 +1792,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `province` | `str` | استان |
-| `city` | `str` | شهر |
-| `town` | `str` | شهرستان / بخش |
-| `district` | `str` | منطقه / ناحیه |
-| `street` | `str` | خیابان اصلی |
-| `street2` | `str` | خیابان فرعی / کوچه |
-| `number` | `str` | پلاک |
-| `floor` | `str` | طبقه |
-| `sideFloor` | `str` | جهت طبقه (مثلاً شرقی یا غربی) |
-| `buildingName` | `str` | نام ساختمان |
-| `description` | `str` | توضیحات تکمیلی |
-| `address` | `str` | آدرس |
+<div dir="rtl">
 
-### `PostalCodePro` — سرویس استعلام کدپستی نسخه Pro
+### سرویس استعلام کدپستی نسخه Pro — PostalCodePro
 
-**کاربرد:** با این وب سرویس می توانید با داشتن کد پستی آدرس دقیق آن را از پست استعلام کنید
+استعلام آدرس دقیق کد پستی به‌همراه موقعیت جغرافیایی.
 
-**فایل:** [postal_code_pro.py](services/postal_code_pro.py) — **تابع:** `postal_code_pro()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `postal_code` | `str` | بله | کد پستی | `"1234567890"` |
+| `postal_code` | رشته | بله | کد پستی ۱۰ رقمی | `1234567890` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import postal_code_pro
@@ -1798,12 +1810,16 @@ from apiir import postal_code_pro
 result = postal_code_pro("1234567890")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["address"], result["data"]["mapUrl"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1825,37 +1841,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `province` | `str` | استان |
-| `city` | `str` | شهر |
-| `town` | `str` | شهرستان / بخش |
-| `district` | `str` | منطقه / ناحیه |
-| `street` | `str` | خیابان اصلی |
-| `street2` | `str` | خیابان فرعی / کوچه |
-| `number` | `str` | پلاک |
-| `floor` | `str` | طبقه |
-| `sideFloor` | `str` | جهت طبقه (مثلاً شرقی یا غربی) |
-| `buildingName` | `str` | نام ساختمان |
-| `description` | `str` | توضیحات تکمیلی |
-| `address` | `str` | آدرس |
-| `mapUrl` | `str` | لینک نمایش لوکیشن |
-| `lat` | `float` | عرض جغرافیایی |
-| `long` | `float` | طول جغرافیایی |
+<div dir="rtl">
 
-### `PostalTracking` — سرویس رهیگیری بسته پستی
+### سرویس رهیگیری بسته پستی — PostalTracking
 
-**کاربرد:** با سرویس استعلام مرسولات پستی می‌توانید وضعیت بسته‌های پستی خود را به‌سادگی و در هر لحظه مشاهده کنید
+پیگیری وضعیت و رویدادهای مرسوله‌ی پستی با کد رهگیری.
 
-**فایل:** [postal_tracking.py](services/postal_tracking.py) — **تابع:** `postal_tracking()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `tracking_code` | `str` | بله | کد رهیگیری مرسوله | `"1234567890"` |
+| `tracking_code` | رشته | بله | کد رهگیری مرسوله | `1234567890` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import postal_tracking
@@ -1863,12 +1859,17 @@ from apiir import postal_tracking
 result = postal_tracking("1234567890")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+for item in result["data"]["details"] or []:
+    print(item["event"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1894,33 +1895,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `postType` | `str` | نوع ارسال |
-| `sourcePostOffice` | `str` | دفتر پست مبدا |
-| `source` | `str` | مبدا |
-| `destination` | `str` | مقصد |
-| `senderName` | `str` | فرستنده |
-| `receiverName` | `str` | گیرنده |
-| `sourcePostalCode` | `str` | کدپستی مبدا |
-| `destinationPostalCode` | `str` | کدپستی مقصد |
-| `weight` | `str` | وزن |
-| `totalAmount` | `str` | هزینه |
-| `details` | `list[dict]` | جزئیات |
+<div dir="rtl">
 
-### `PostalCodeLocation` — سرویس دریافت لوکیشن با کدپستی
+**نکته:** فیلد `details` فهرست رویدادهای مسیر مرسوله است.
 
-**کاربرد:** وب سرویس استعلام و دریافت لوکیشن با کد پستی، این وب سرویس نقش مهمی در تحویل و ارسال مرسولات پستی و راهنمایی پستی یا پیک دارد
+### سرویس دریافت لوکیشن با کدپستی — PostalCodeLocation
 
-**فایل:** [postal_code_location.py](services/postal_code_location.py) — **تابع:** `postal_code_location()`
+دریافت موقعیت جغرافیایی یک کد پستی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `postal_code` | `str` | بله | کد پستی | `"1234567890"` |
+| `postal_code` | رشته | بله | کد پستی ۱۰ رقمی | `1234567890` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import postal_code_location
@@ -1928,12 +1915,16 @@ from apiir import postal_code_location
 result = postal_code_location("1234567890")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["mapUrl"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1943,29 +1934,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `mapUrl` | `str` | لینک نمایش لوکیشن |
-| `lat` | `float` | عرض جغرافیایی |
-| `long` | `float` | طول جغرافیایی |
+<div dir="rtl">
 
-### `ChatGPT` — وب سرویس Chat GPT
+### وب سرویس Chat GPT — ChatGPT
 
-**کاربرد:** این وب سرویس gpt ورژن 4 است که دسترسی ان برای ایرانیان با محدودیت هایی روبرو شده که از این طریق می توانید از ان استفاده کنید
+دسترسی به GPT نسخه ۴ برای پردازش متن.
 
-**فایل:** [chat_gpt.py](services/chat_gpt.py) — **تابع:** `chat_gpt()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `command` | `str` | بله | — | `"GenerateSummary"` |
-| `data` | `str` | بله | — | `"متن نمونه برای پردازش"` |
-| `temperature` | `float` | خیر | — | `1` |
+| `command` | رشته | بله | نام دستور | `GenerateSummary` |
+| `data` | رشته | بله | متن ورودی | `متن نمونه برای پردازش` |
+| `temperature` | عدد اعشاری | خیر | مقدار temperature مدل، عدد اعشاری | `1` |
 
-**مهلت پیش‌فرض:** ۱۲۰ ثانیه — پردازش متن با مدل زبانی، پردازش زمان‌بر
-
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import chat_gpt
@@ -1973,75 +1954,72 @@ from apiir import chat_gpt
 result = chat_gpt("GenerateSummary", "متن نمونه برای پردازش")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"])
 ```
 
-**نمونه‌ی `data`** (نوع: `str`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 "..."
 ```
 
-**نکته:**
+<div dir="rtl">
 
-- پارامتر `temperature` اختیاری است و پیش‌فرض آن `1` است؛ فقط در صورت نیاز مقدار دهید.
-- این سرویس زمان‌بر است؛ در صورت نیاز مهلت را در همان فراخوانی تغییر دهید: `chat_gpt(..., timeout=180)`.
+**نکته:** در `command` نام دستور (مانند `GenerateSummary`) و در `data` متن ورودی را بفرستید.
 
-### `TextToSpeech` — تبدیل متن به صوت با هوش مصنوعی بومی
+### تبدیل متن به صوت با هوش مصنوعی بومی — TextToSpeech
 
-**کاربرد:** این وب سرویس تبدیل متن های کوتاه به صوت با هوش مصنوعی کاربرد دارد نکته مهم اینکه این هوش مصنوعی بومی بوده در اینترنت ملی هم کار می کند و ارتباط بین المللی وابسته نیست
+تبدیل متن کوتاه به صوت با هوش مصنوعی بومی.
 
-**فایل:** [text_to_speech.py](services/text_to_speech.py) — **تابع:** `text_to_speech()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `text` | `str` | بله | متن پیام | `"برای حضور در هر باشگاه یا تیم ملی شرایط را به طور کامل خواهد سنجید و به‌نوعی باید اوضاع برای همکاری فراهم باشد."` |
-| `male` | `bool` | بله | صدای گوینده آقا باشد یا خیر؟ | `true` |
-| `tts_engine` | `int` | بله | موتور هوشمند=1 موتور با هوش مصنوعی بومی=2 هوش مصنوعی خارجی=3 | `1` |
+| `text` | رشته | بله | متن کوتاه برای تبدیل به صوت | `سلام، خوش آمدید` |
+| `male` | بولی | بله | صدای گوینده‌ی آقا `true` و خانم `false` | `true` |
+| `tts_engine` | عدد صحیح | بله | موتور تبدیل؛ مقدارها در نکته آمده است | `1` |
 
-**مهلت پیش‌فرض:** ۱۲۰ ثانیه — تولید فایل صوتی با هوش مصنوعی، پردازش زمان‌بر
-
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import text_to_speech
 
-result = text_to_speech("برای حضور در هر باشگاه یا تیم ملی شرایط را به طور کامل خواهد سنجید و به‌نوعی باید اوضاع برای همکاری فراهم باشد.", True, 1)
+result = text_to_speech("سلام، خوش آمدید", True, 1)
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"])
 ```
 
-**نمونه‌ی `data`** (نوع: `str`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 "..."
 ```
 
-**نکته:**
+<div dir="rtl">
 
-- این سرویس زمان‌بر است؛ در صورت نیاز مهلت را در همان فراخوانی تغییر دهید: `text_to_speech(..., timeout=180)`.
+**نکته:** مقدارهای `ttsEngine`: موتور هوشمند = ۱، موتور با هوش مصنوعی بومی = ۲ و هوش مصنوعی خارجی = ۳.
 
-### `Sana` — استعلام سامانه ثنا
+### استعلام سامانه ثنا — Sana
 
-**کاربرد:** این وب سرویس با دریافت شماره شناسه ملی، وضعیت داشتن یا نداشتن شماره ثنا را استعلام کرده و نتیجه را به‌صورت فوری و دقیق اعلام می‌کند
+استعلام داشتن یا نداشتن شماره ثنا برای شخص حقیقی یا حقوقی.
 
-**فایل:** [sana.py](services/sana.py) — **تابع:** `sana()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
-| `is_company` | `bool` | بله | حقوقی یا حقیقی | `false` |
+| `national_code` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `is_company` | بولی | بله | شخص حقوقی `true` و شخص حقیقی `false` | `false` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import sana
@@ -2049,30 +2027,34 @@ from apiir import sana
 result = sana("0010007700", False)
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("ثبت‌نام ثنا دارد" if result["data"] else "ثبت‌نام ثنا ندارد")
 ```
 
-**نمونه‌ی `data`** (نوع: `bool`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-### `UnpaidCheque` — استعلام تعداد چک برگشتی
+<div dir="rtl">
 
-**کاربرد:** در این نسخه علاوه بر تعداد چک ، مبلغ چک های برگشت خورده نیز استعلام می گردد
+**نکته:** برای شخص حقوقی، `true` را در `isCompany` بدهید.
 
-**فایل:** [unpaid_cheque.py](services/unpaid_cheque.py) — **تابع:** `unpaid_cheque()`
+### استعلام تعداد چک برگشتی — UnpaidCheque
 
-**پارامترها:**
+استعلام تعداد و مبلغ چک‌های برگشتی (سطح ۲).
 
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import unpaid_cheque
@@ -2080,12 +2062,16 @@ from apiir import unpaid_cheque
 result = unpaid_cheque("0010007700")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["count"], result["data"]["sumAmount"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2095,25 +2081,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `count` | `int` | تعداد چک برگشتی |
-| `sumAmount` | `int` | جمع مبلغ چک های برگشتی |
-| `sumBouncedAmount` | `int` | جمع مبلغ برگشتی چک ها |
+<div dir="rtl">
 
-### `UnpaidChequeLite` — استعلام تعداد چک برگشتی Lite
+**نکته:** این سرویس به کسب‌وکارهای سطح ۲ ارائه می‌شود.
 
-**کاربرد:** این سرویس به بانک ها و کسب وکارها کمک می کند تا ریسک اعتباری مشتریان را بهتر ارزیابی و مدیریت کنند
+### استعلام تعداد چک برگشتی Lite — UnpaidChequeLite
 
-**فایل:** [unpaid_cheque_lite.py](services/unpaid_cheque_lite.py) — **تابع:** `unpaid_cheque_lite()`
+استعلام فقط تعداد چک‌های برگشتی فرد.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import unpaid_cheque_lite
@@ -2121,12 +2101,16 @@ from apiir import unpaid_cheque_lite
 result = unpaid_cheque_lite("0010007700")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["count"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2134,23 +2118,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `count` | `int` | تعداد چک برگشتی |
+<div dir="rtl">
 
-### `UnpaidChequePro` — استعلام تعداد چک برگشتی پرو
+### استعلام تعداد چک برگشتی پرو — UnpaidChequePro
 
-**کاربرد:** در نسخه پرو علاوه بر تعداد چک و مبلغ چک برگشتی، لیست چک ها به همراهه اطلاع شعبه برگشت دهنده چک نیز برگردانده می شود
+استعلام تعداد، مبلغ و فهرست چک‌های برگشتی با شعبه.
 
-**فایل:** [unpaid_cheque_pro.py](services/unpaid_cheque_pro.py) — **تابع:** `unpaid_cheque_pro()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import unpaid_cheque_pro
@@ -2158,12 +2136,17 @@ from apiir import unpaid_cheque_pro
 result = unpaid_cheque_pro("0010007700")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+for item in result["data"]["chequeList"] or []:
+    print(item["amount"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2191,28 +2174,20 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `nationalCode` | `str` | کد ملی کاربر |
-| `legalId` | `str` | شناسه ملی شخص حقوقی |
-| `name` | `str` | نام و نام خانوادگی کاربر |
-| `count` | `int` | تعداد چک برگشتی |
-| `chequeList` | `list[dict]` | لیست چک‌های برگشتی کاربر |
+<div dir="rtl">
 
-### `ChequeColor` — استعلام رنگ چک صیادی
+**نکته:** این سرویس به شرکت‌ها و سازمان‌ها ارائه می‌شود.
 
-**کاربرد:** سرویس «استعلام رنگ چک» به شما کمک می‌کند قبل از دریافت چک، از اعتبار مالی صادرکننده مطمئن شوید
+### استعلام رنگ چک صیادی — ChequeColor
 
-**فایل:** [cheque_color.py](services/cheque_color.py) — **تابع:** `cheque_color()`
+استعلام رنگ چک صیادی برای سنجش ریسک معامله.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
-| `is_company` | `bool` | بله | حقوقی یا حقیقی | `false` |
+| `national_code` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `is_company` | بولی | بله | شخص حقوقی `true` و شخص حقیقی `false` | `false` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import cheque_color
@@ -2220,12 +2195,16 @@ from apiir import cheque_color
 result = cheque_color("0010007700", False)
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["chequeColor"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2234,24 +2213,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `chequeColor` | `str` | کد رنگ چک |
-| `chequeColorCode` | `int` | سفید=1 زرد=2 نارنجی=3 قهوه‌ای=4 قرمز=5 |
+<div dir="rtl">
 
-### `ChequeInfo` — استعلام مشخصات چک صیادی
+**نکته:** مقدارهای `chequeColorCode`: سفید = ۱، زرد = ۲، نارنجی = ۳، قهوه‌ای = ۴ و قرمز = ۵.
 
-**کاربرد:** با وب‌سرویس «استعلام شناسه چک صیادی»، می‌توانید اطلاعات کامل و دقیق چک‌ها را در عرض چند ثانیه دریافت کنید
+### استعلام مشخصات چک صیادی — ChequeInfo
 
-**فایل:** [cheque_info.py](services/cheque_info.py) — **تابع:** `cheque_info()`
+استعلام مشخصات کامل چک صیادی با شناسه چک.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `cheque_id` | `str` | بله | شناسه چک صیاد | `"111110010007700"` |
+| `cheque_id` | رشته | بله | شناسه چک صیادی | `111110010007700` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import cheque_info
@@ -2259,12 +2233,16 @@ from apiir import cheque_info
 result = cheque_info("111110010007700")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["name"], result["data"]["iban"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2279,30 +2257,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `iban` | `str` | شماره شبا دارنده چک |
-| `issuedDate` | `str` | تاریخ صدور دسته چک |
-| `expirationDate` | `str` | تاریخ انقضای دسته چک |
-| `serialNumber` | `str` | شماره سریال |
-| `seriesNumber` | `str` | شماره سری |
-| `chequeType` | `str` | نوع چک (BANS: عادی، CHD: الکترونیک، CHS: موردی، CHT: بانکی) |
-| `branchCode` | `str` | کد شعبه |
-| `name` | `str` | نام و نام خانوادگی دارنده دسته چک |
+<div dir="rtl">
 
-### `License` — استعلام اعتبار مجوز شغلی
+**نکته:** مقدارهای `chequeType`: عادی `BANS`، الکترونیک `CHD`، موردی `CHS` و بانکی `CHT`.
 
-**کاربرد:** با این وب سرویس می توانید اعتبار مجوز شغلی (پروانه کسب) شخصی یا شرکتی را استعلام بگیرید و از معتبر بودن مجوز صنفی اطمینان حاصل نمایید
+### استعلام اعتبار مجوز شغلی — License
 
-**فایل:** [license.py](services/license.py) — **تابع:** `license()`
+استعلام اعتبار مجوز شغلی (پروانه کسب) با کد پیگیری.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `tracking_code` | `str` | بله | کد پیگیری مجوز | `"BL123456"` |
+| `tracking_code` | رشته | بله | کد پیگیری مجوز | `BL123456` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import license
@@ -2310,12 +2277,16 @@ from apiir import license
 result = license("BL123456")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["title"], result["data"]["expireDate"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2335,37 +2306,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `title` | `str` | عنوان مجوز |
-| `trackingCode` | `str` | کد پیگیری مجوز |
-| `isuuer` | `str` | صادر کننده مجوز |
-| `fullName` | `str` | نام کامل |
-| `fatherName` | `str` | نام پدر |
-| `nationalCode` | `str` | کد ملی |
-| `phone` | `str` | تلفن |
-| `issueDate` | `str` | تاریخ صدور |
-| `expireDate` | `str` | تاریخ انقضاء< |
-| `province` | `str` | استان |
-| `city` | `str` | شهر |
-| `address` | `str` | آدرس |
-| `postalCode` | `str` | کد پستی |
+<div dir="rtl">
 
-### `MedicalLicense` — استعلام اعتبار پروانه پزشکی
+### استعلام اعتبار پروانه پزشکی — MedicalLicense
 
-**کاربرد:** با این وب سرویس می توانید اعتبار پروانه پزشکی را استعلام بگیرید
+استعلام اعتبار پروانه پزشکی.
 
-**فایل:** [medical_license.py](services/medical_license.py) — **تابع:** `medical_license()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `medical_code` | `str` | بله | کد پیگیری مجوز | `"BL123456"` |
+| `medical_code` | رشته | بله | کد پیگیری مجوز | `BL123456` |
 
-**مهلت پیش‌فرض:** ۱۲۰ ثانیه — پاسخ شامل فهرست تصاویر QR به‌صورت Base64 است
-
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import medical_license
@@ -2373,12 +2324,16 @@ from apiir import medical_license
 result = medical_license("BL123456")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["firstName"], result["data"]["lastName"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2401,33 +2356,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `firstName` | `str` | نام |
-| `lastName` | `str` | نام خانوادگی |
-| `medicalCode` | `str` | کد نظام پزشکی |
-| `degree` | `str` | مدرک تحصیلی |
-| `city` | `str` | شهر |
-| `membershipType` | `str` | نوع عضویت |
-| `licenses` | `list[dict]` | لیست مجوزها |
+<div dir="rtl">
 
-**نکته:**
+### استعلام تسهیلات فعال بانکی — ActiveLoans
 
-- این سرویس زمان‌بر است؛ در صورت نیاز مهلت را در همان فراخوانی تغییر دهید: `medical_license(..., timeout=180)`.
+استعلام تسهیلات و وام‌های فعال، مانده بدهی و معوقات.
 
-### `ActiveLoans` — استعلام تسهیلات فعال بانکی
-
-**کاربرد:** وب‌سرویس استعلام تسهیلات فعال روشی آسان برای مشاهده تسهیلات و وام‌های فعال مشتری است
-
-**فایل:** [active_loans.py](services/active_loans.py) — **تابع:** `active_loans()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
+| `national_code` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import active_loans
@@ -2435,12 +2374,16 @@ from apiir import active_loans
 result = active_loans("0010007700")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["count"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2458,25 +2401,18 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `count` | `int` | تعداد تسهیلات فعال کاربر |
-| `info` | `dict` | — |
+<div dir="rtl">
 
-### `PassportStatus` — استعلام وضعیت پاسپورت
+### استعلام وضعیت پاسپورت — PassportStatus
 
-**کاربرد:** اگر در زمینه گردشگری فعالیت می کنید و می خواهید اعتبار پاسپورت فرد را چک کنید ، با این سرویس می توانید اعتبار یک پاسپورت را استعلام کنید
+استعلام اعتبار و وضعیت گذرنامه‌ی فرد.
 
-**فایل:** [passport_status.py](services/passport_status.py) — **تابع:** `passport_status()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
-| `mobile` | `str` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import passport_status
@@ -2484,12 +2420,16 @@ from apiir import passport_status
 result = passport_status("0010007700", "09120000000")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["passportStatus"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2506,34 +2446,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `hasRequest` | `bool` | آیا درخواست گذرنامه ثبت شده است؟ |
-| `requestStatus` | `str` | وضعیت درخواست گذرنامه |
-| `requestDate` | `str` | تاریخ ثبت درخواست |
-| `postalTrackingCode` | `str` | کد رهگیری پستی |
-| `hasPassport` | `bool` | آیا گذرنامه صادر شده است؟ |
-| `passportNumber` | `str` | شماره گذرنامه |
-| `issueDate` | `str` | تاریخ صدور گذرنامه |
-| `expirationDate` | `str` | تاریخ انقضای گذرنامه |
-| `passportStatus` | `str` | وضعیت فعلی گذرنامه |
-| `personFound` | `bool` | آیا فرد در سیستم یافت شد؟ |
+<div dir="rtl">
 
-### `DrivingScore` — استعلام نمره منفی گواهینامه
+### استعلام نمره منفی گواهینامه — DrivingScore
 
-**کاربرد:** اطلاعات مربوط به نمرات منفی ثبت‌شده روی گواهینامه رانندگی را ارائه می‌دهد
+استعلام نمره منفی گواهینامه و اجازه‌ی رانندگی.
 
-**فایل:** [driving_score.py](services/driving_score.py) — **تابع:** `driving_score()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
-| `mobile` | `str` | بله | شماره موبایل | `"09120000000"` |
-| `license_number` | `str` | بله | شماره گواهینامه | `"20983905093"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `license_number` | رشته | بله | شماره گواهینامه | `20983905093` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import driving_score
@@ -2541,95 +2466,37 @@ from apiir import driving_score
 result = driving_score("0010007700", "09120000000", "20983905093")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["licenseNumber"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "licenseNumber": "9380904743",
-  "negativeScore": 2,
-  "offenseCount": 5,
-  "rule": "-"
+  "licenseNumber": "20983905093",
+  "negativeScore": 3,
+  "drivePermission": true
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `licenseNumber` | `str` | شماره گواهینامه |
-| `negativeScore` | `int` | امتیاز منفی گواهینامه |
-| `offenseCount` | `int` | تعداد خلافی |
-| `rule` | `str` | حکم یا قانون مرتبط با وضعیت گواهینامه |
+<div dir="rtl">
 
-### `DrivingLisense` — استعلام گواهینامه رانندگی قدیم
+### استعلام گواهینامه رانندگی جدید — DrivingLicense
 
-**کاربرد:** وب سرویس استعلام گواهینامه رانندگی، این امکان را به شما می دهد که اعتبار گواهینامه فرد را بررسی کنید
+استعلام اعتبار گواهینامه رانندگی (نسخه جدید).
 
-**فایل:** [driving_lisense.py](services/driving_lisense.py) — **تابع:** `driving_lisense()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
-| `mobile` | `str` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
+| `national_code` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
 
-**نمونه کد:**
-
-```python
-from apiir import driving_lisense
-
-result = driving_lisense("0010007700", "09120000000")
-
-if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
-```
-
-**نمونه‌ی `data`** (نوع: `dict`):
-
-```json
-{
-  "lisenses": [
-    {
-      "nationalCode": "0010007700",
-      "firstName": "علی",
-      "lastName": "رضایی",
-      "title": "پايه سوم",
-      "requestDate": "1404/01/01",
-      "confirmDate": "1404/01/02",
-      "printDate": "1404/01/03",
-      "postalBarcode": "1234567890235907093971s8003",
-      "rahvarStatus": "تحويل به پست",
-      "lisenseNumber": "17687675",
-      "validYears": "10"
-    }
-  ]
-}
-```
-
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `lisenses` | `list[dict]` | گواهینامه ها |
-
-### `DrivingLicense` — استعلام گواهینامه رانندگی جدید
-
-**کاربرد:** وب سرویس استعلام گواهینامه رانندگی، این امکان را به شما می دهد که اعتبار گواهینامه فرد را بررسی کنید
-
-**فایل:** [driving_license.py](services/driving_license.py) — **تابع:** `driving_license()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
-|---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی یا شناسه ملی | `"0010007700"` |
-| `mobile` | `str` | بله | موبایل با فرمت 09120001111 | `"09120000000"` |
-
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import driving_license
@@ -2637,12 +2504,17 @@ from apiir import driving_license
 result = driving_license("0010007700", "09120000000")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+for item in result["data"]["licenses"] or []:
+    print(item["licenseType"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2652,7 +2524,7 @@ else:
       "firstName": "علی",
       "lastName": "رضایی",
       "licenseNumber": "9901234567",
-      "licenseStatus": "تحويل به پست",
+      "licenseStatus": "تحویل به پست",
       "licenseType": "پایه سوم",
       "requestDate": "1404/01/01",
       "confirmDate": "1404/01/02",
@@ -2665,24 +2537,18 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `licenses` | `list[dict]` | گواهینامه ها |
+<div dir="rtl">
 
-### `MilitaryStatus` — استعلام خدمت سربازی
+### استعلام خدمت سربازی — MilitaryStatus
 
-**کاربرد:** این وب سرویس با دریافت کد ملی، کد وضعیت نظام وظیفه، توضیحات مرتبط با وضعیت خدمت و تاریخ اتمام معافیت موقت (در صورت وجود) را ارائه می دهد
+استعلام وضعیت نظام وظیفه با کد ملی و تاریخ تولد.
 
-**فایل:** [military_status.py](services/military_status.py) — **تابع:** `military_status()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی شخص جهت استعلام وضعیت نظام وظیفه | `"0012345678"` |
-| `birth_date` | `str` | بله | تاریخ تولد شخص به فرمت yyyy/mm/dd | `"1370/05/20"` |
+| `national_code` | رشته | بله | کد ملی | `0012345678` |
+| `birth_date` | رشته | بله | تاریخ تولد شمسی با قالب 1370/05/20 | `1370/05/20` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import military_status
@@ -2690,12 +2556,16 @@ from apiir import military_status
 result = military_status("0012345678", "1370/05/20")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["isAllowed"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2703,37 +2573,85 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `isAllowed` | `bool` | مجاز بودن شخص از نظر وضعیت نظام وظیفه |
+<div dir="rtl">
 
-### `ActivePlates` — استعلام پلاک های فعال
+### استعلام پلاک های فعال پرو — ActivePlatesPro
 
-**کاربرد:** سرویس «لیست پلاک‌های فعال» امکان دسترسی ساده و امن به تمام پلاک‌های فعال متعلق به یک فرد را فراهم می‌کند
+فهرست پلاک‌های فعال فرد فقط با کد ملی، همراه با محل شماره‌گذاری.
 
-**فایل:** [active_plates.py](services/active_plates.py) — **تابع:** `active_plates()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی صاحب خودرو | `"0057684356"` |
-| `mobile` | `str` | بله | شماره موبایل صاحب خودرو | `"09123456789"` |
+| `national_code` | رشته | بله | کد ملی | `0057684356` |
 
-**نمونه کد:**
+</div>
+
+```python
+from apiir import active_plates_pro
+
+result = active_plates_pro("0057684356")
+
+if not result["success"]:
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+for item in result["data"] or []:
+    print(item["plateNumber"])
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+[
+  {
+    "plateID": "123456",
+    "plateStatus": {
+      "id": 1,
+      "description": "فعال"
+    },
+    "detachDate": null,
+    "plateCode": "110121111",
+    "plateNumber": "ایران 11 – 1111 ب 11",
+    "numberingPlaceCode": "10",
+    "numberingPlaceDescription": "تهران"
+  }
+]
+```
+
+<div dir="rtl">
+
+**نکته:** فهرست ممکن است خالی باشد.
+
+### استعلام پلاک های فعال — ActivePlates
+
+فهرست پلاک‌های فعال فرد با وضعیت فک و تاریخ.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `national_code` | رشته | بله | کد ملی | `0057684356` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09121119999` |
+
+</div>
 
 ```python
 from apiir import active_plates
 
-result = active_plates("0057684356", "09123456789")
+result = active_plates("0057684356", "09121119999")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+for item in result["data"] or []:
+    print(item["plateNumber"])
 ```
 
-**نمونه‌ی `data`** (نوع: `list[dict]`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 [
@@ -2748,29 +2666,20 @@ else:
 ]
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `nationalCode` | `str` | کد ملی دارنده پلاک |
-| `plateNumber` | `str` | شماره پلاک خودرو |
-| `revoked` | `bool` | وضعیت فک پلاک |
-| `revokedDate` | `str` | تاریخ و زمان فک پلاک |
-| `revokedDescription` | `str` | توضیحات فک پلاک |
-| `serialNumber` | `str` | شماره سریال پلاک |
+<div dir="rtl">
 
-### `PlateHistory` — استعلام تاریخچه پلاک
+**نکته:** فهرست ممکن است خالی باشد.
 
-**کاربرد:** با سرویس «تاریخچه پلاک» می توانید با وارد کردن شماره پلاک و کد ملی مالک، می‌توانید تاریخچه کامل پلاک، مدل خودرو، سال ساخت، و تاریخ نصب و جداسازی آن را در یک نگاه مشاهده کنید
+### استعلام تاریخچه پلاک — PlateHistory
 
-**فایل:** [plate_history.py](services/plate_history.py) — **تابع:** `plate_history()`
+تاریخچه‌ی پلاک، مدل خودرو و تاریخ نصب و فک.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
-| `plate_number` | `str` | بله | پلاک به فرمت : ایران 11 – 1111 ب 11 | `"ایران 11 – 1111 ب 11"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `plate_number` | رشته | بله | پلاک خودرو | `ایران 11 – 1111 ب 11` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import plate_history
@@ -2778,12 +2687,17 @@ from apiir import plate_history
 result = plate_history("0010007700", "ایران 11 – 1111 ب 11")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+for item in result["data"]["plateHistory"] or []:
+    print(item["installDate"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -2801,138 +2715,165 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `plateHistory` | `list[dict]` | تاریخچه پلاک |
-| `description` | `str` | شرح / وضعیت پلاک |
-| `serialNumber` | `str` | شماره سریال پلاک |
+<div dir="rtl">
 
-### `VehicleCard` — استعلام کارت و سند خودرو
+**نکته:** قالب پلاک: `ایران 11 – 1111 ب 11`.
 
-**کاربرد:** اطلاعات مربوط به کارت خودرو و سند مالکیت را ارائه می‌دهد تا صحت و اعتبار مدارک مالکیت وسیله نقلیه را تایید کند
+### استعلام کارت و سند خودرو — VehicleDocument
 
-**فایل:** [vehicle_card.py](services/vehicle_card.py) — **تابع:** `vehicle_card()`
+استعلام وضعیت کارت خودرو و سند مالکیت.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
-| `plate_number` | `str` | بله | پلاک به فرمت : ایران 11 – 1111 ب 11 | `"ایران 11 – 1111 ب 11"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `plate_number` | رشته | بله | پلاک خودرو | `ایران 11 – 1111 ب 11` |
 
-**نمونه کد:**
+</div>
 
 ```python
-from apiir import vehicle_card
+from apiir import vehicle_document
 
-result = vehicle_card("0010007700", "ایران 11 – 1111 ب 11")
+result = vehicle_document("0010007700", "ایران 11 – 1111 ب 11")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["cardIssuanceDate"], result["data"]["documentIssuanceDate"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "cardPostalBarcode": "1234567890",
   "cardStatus": {
-    "id": 1,
-    "description": "فعال"
+    "code": "1",
+    "description": "صادر شده"
   },
-  "cardIssuanceDate": "2025-01-01T00:00:00",
-  "cardPrintDate": "2025-01-02T00:00:00",
-  "isSmart": true,
+  "cardIssuanceDate": "1401/02/10",
+  "cardPrintDate": "1401/02/12",
+  "isSmartCard": true,
   "cardType": {
-    "id": 1,
-    "description": "نوع A"
+    "code": "1",
+    "description": "کارت هوشمند"
   },
+  "cardPostalBarcode": "123456789012345678901234",
   "documentStatus": 1,
-  "documentIssuanceDate": "2025-01-03T00:00:00",
-  "documentPrintDate": "2025-01-04T00:00:00",
+  "documentIssuanceDate": "1401/02/10",
+  "documentPrintDate": "1401/02/12",
   "documentType": {
-    "id": 1,
-    "description": "نوع سند A"
-  }
+    "code": "1",
+    "description": "سند تک‌برگ"
+  },
+  "documentPostalBarcode": "123456789012345678901234"
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `cardPostalBarcode` | `str` | بارکد پستی کارت |
-| `cardStatus` | `dict` | — |
-| `cardIssuanceDate` | `str` | تاریخ صدور کارت |
-| `cardPrintDate` | `str` | تاریخ چاپ کارت |
-| `isSmart` | `bool` | کارت هوشمند هست یا نه |
-| `cardType` | `dict` | نوع کارت |
-| `documentStatus` | `int` | وضعیت سند |
-| `documentIssuanceDate` | `str` | تاریخ صدور سند |
-| `documentPrintDate` | `str` | تاریخ چاپ سند |
-| `documentType` | `dict` | نوع سند |
+<div dir="rtl">
 
-### `VehicleInfo` — استعلام مشخصات و مدل خودرو
+**نکته:** قالب پلاک: `ایران 11 – 1111 ب 11`.
 
-**کاربرد:** این سرویس با دریافت کد ملی و شماره پلاک شماره موتور ، شماره شاسی، شماره vin و مدل خودرو را بر می گرداند
+### وب سرویس معاینه فنی خودرو — TechnicalInspection
 
-**فایل:** [vehicle_info.py](services/vehicle_info.py) — **تابع:** `vehicle_info()`
+استعلام معاینه فنی خودرو یا موتورسیکلت و تاریخ انقضای آن.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | کد ملی | `"0010007700"` |
-| `plate_number` | `str` | بله | پلاک به فرمت : ایران 11 – 1111 ب 11 | `"ایران 11 – 1111 ب 11"` |
+| `plate_number` | رشته | بله | پلاک خودرو یا موتورسیکلت | `ایران 11 - 1111 ب 11` |
 
-**نمونه کد:**
+</div>
 
 ```python
-from apiir import vehicle_info
+from apiir import technical_inspection
 
-result = vehicle_info("0010007700", "ایران 11 – 1111 ب 11")
+result = technical_inspection("ایران 11 - 1111 ب 11")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["statusDescription"], result["data"]["expirationDate"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "name": "پژو 206",
-  "engineNumber": "MHA882UJJAJOAQ",
-  "chassisNumber": "N9JINJWJ2NXVAI31",
-  "vin": "UK3939028JMJ3P202",
-  "model": 1403
+  "vehicle": "سواری",
+  "model": "1400",
+  "statusDescription": "معتبر",
+  "testType": "ادواری",
+  "expirationDate": "1404/05/01"
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `name` | `str` | نام خودرو |
-| `engineNumber` | `str` | شماره موتور |
-| `chassisNumber` | `str` | شماره شاسی |
-| `vin` | `str` | شماره VIN |
-| `model` | `int` | مدل |
+<div dir="rtl">
 
-### `VehicleViolation` — وب سرویس استعلام خلافی خودرو
+**نکته:** پلاک خودرو ۹ رقمی و پلاک موتورسیکلت ۱۳ رقمی است.
 
-**کاربرد:** از طریق این وب سرویس می تواند میزان خلافی های خودرو را استعلام نمود
+### وب سرویس استعلام جمعی خلافی خودرو — VehicleViolationSummary
 
-**فایل:** [vehicle_violation.py](services/vehicle_violation.py) — **تابع:** `vehicle_violation()`
+استعلام جمع خلافی‌های خودرو با شناسه قبض و پرداخت.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `national_code` | `str` | بله | — | `"0010007700"` |
-| `mobile` | `str` | بله | — | `"09120001111"` |
-| `plate_number` | `str` | بله | پلاک به فرمت : ایران 11 – 1111 ب 11 | `"ایران 11 – 1111 ب 11"` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120001111` |
+| `plate_number` | رشته | بله | پلاک خودرو | `ایران 11 – 1111 ب 11` |
 
-**نمونه کد:**
+</div>
+
+```python
+from apiir import vehicle_violation_summary
+
+result = vehicle_violation_summary("0010007700", "09120001111", "ایران 11 – 1111 ب 11")
+
+if not result["success"]:
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["warningPrice"], result["data"]["billID"], sep=" | ")
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "plateChar": "ایران 11 – 1111 ب 11",
+  "priceStatus": "دارای بدهی",
+  "pageCount": 1,
+  "billID": "1100151403410",
+  "payID": "12500134",
+  "warningPrice": "2500000",
+  "inquiryPrice": "2500000",
+  "enforcementInquiryNumber": "98765"
+}
+```
+
+<div dir="rtl">
+
+**نکته:** قالب پلاک: `ایران 11 – 1111 ب 11`. مبلغ‌ها به ریال است.
+
+### وب سرویس استعلام خلافی خودرو — VehicleViolation
+
+استعلام خلافی‌های خودرو با جزئیات هر تخلف.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120001111` |
+| `plate_number` | رشته | بله | پلاک خودرو | `ایران 11 – 1111 ب 11` |
+
+</div>
 
 ```python
 from apiir import vehicle_violation
@@ -2940,62 +2881,76 @@ from apiir import vehicle_violation
 result = vehicle_violation("0010007700", "09120001111", "ایران 11 – 1111 ب 11")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+for item in result["data"]["warnings"] or []:
+    print(item["finalPrice"])
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "violations": [
+  "warnings": [
     {
-      "id": "A9F3C21B",
-      "type": "توقف دوبله در معابر",
-      "description": "الصاقی",
-      "code": "2085",
-      "price": 600000,
-      "city": "تهران",
-      "location": "تهران، ولیعصر، بهرامی",
-      "serial": "999999999_99",
-      "dataValue": "",
-      "barcode": "BC-784512369",
-      "license": "552411188",
-      "billId": "12345678",
-      "paymentId": "987654321",
-      "date": "1402/07/15 - 11:30",
-      "dateEn": "2023-10-07T11:30:00",
-      "isPayable": true,
-      "policemanCode": "POL-2215",
-      "hasImage": false
+      "serialNumber": "987654321",
+      "violationOccureDate": "1403/07/15",
+      "violationOccureTime": "08:45",
+      "violationDeliveryType": {
+        "description": "دوربین"
+      },
+      "violationAddress": "تهران، بزرگراه همت",
+      "violationType": {
+        "code": "2008",
+        "description": "سرعت غیرمجاز"
+      },
+      "finalPrice": "2500000",
+      "billID": "1100151403410",
+      "payID": "12500134",
+      "hasImage": "1",
+      "warningID": "1234",
+      "investigationAbility": "0",
+      "warningDetailID": "5678"
     }
   ],
-  "totalAmount": 600000,
-  "count": 600000
+  "plateDictation": "یازده ب یک‌صد و یازده ایران یازده",
+  "plateChar": "ایران 11 – 1111 ب 11",
+  "complaintStatus": "0",
+  "complaintDescription": null,
+  "updateDate": "1403/08/01",
+  "inquiryDate": "1403/08/02",
+  "inquiryTime": "10:30",
+  "priceStatus": "دارای بدهی",
+  "pageCount": 1,
+  "trackingCode": "123456",
+  "billID": "1100151403410",
+  "payID": "12500134",
+  "warningPrice": "2500000",
+  "inquiryPrice": "2500000",
+  "enforcementInquiryNumber": "98765",
+  "warningId": "1234",
+  "inquiryPriceDictation": "دو میلیون و پانصد هزار ریال"
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `violations` | `list[dict]` | لیست خلافی‌های خودرو |
-| `totalAmount` | `int` | مبلغ کل جریمه‌ها |
-| `count` | `int` | تعداد |
+<div dir="rtl">
 
-### `NationalityStatus` — استعلام وضعیت اتباع
+**نکته:** قالب پلاک: `ایران 11 – 1111 ب 11`. مبلغ‌ها به ریال است.
 
-**کاربرد:** این وب سرویس اطلاعات کارت اتباع را از مراجع انتظامی استعلام می نماید و اعتبار کارت اتباع را مشخص می نماید
+### استعلام وضعیت اتباع — NationalityStatus
 
-**فایل:** [nationality_status.py](services/nationality_status.py) — **تابع:** `nationality_status()`
+استعلام اعتبار کارت اتباع از مراجع انتظامی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `code` | `str` | بله | کد | `"121302310622"` |
-| `code_type` | `int` | بله | کد شناسایی تبعه=1 فیدا=2 شناسه فراگیر ناجا=3  کد یکتا=4 | `2` |
+| `code` | رشته | بله | کد تبعه، متناسب با `codeType` | `121302310622` |
+| `code_type` | عدد صحیح | بله | نوع کد؛ مقدارها در نکته آمده است | `2` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import nationality_status
@@ -3003,12 +2958,16 @@ from apiir import nationality_status
 result = nationality_status("121302310622", 2)
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["firstName"], result["data"]["lastName"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -3037,44 +2996,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `id` | `int` | شناسه |
-| `uniqeCode` | `int` | کد یکتا |
-| `fidaCode` | `int` | کد فیدا |
-| `birthDate` | `str` | تاریخ تولید میلادی |
-| `birthDatePersian` | `str` | تاریخ تولد شمسی |
-| `firstName` | `str` | نام |
-| `lastName` | `str` | نام خانوادگی |
-| `fatherName` | `str` | نام پدر |
-| `grandFatherName` | `str` | نام پدر بزرگ |
-| `gender` | `int` | جنسیت |
-| `provinceID` | `int` | شناسه استان |
-| `province` | `str` | نام استان |
-| `nationalityID` | `int` | شناسه ملیت |
-| `nationalityName` | `str` | نام ملیت |
-| `status` | `int` | وضعیت |
-| `familyID` | `int` | شناسه خانواده |
-| `exit` | `bool` | خروج؟ |
-| `identityCode` | `int` | کد شناسایی |
-| `relative` | `int` | — |
-| `education` | `int` | تحصیلات |
-| `isActive` | `bool` | فعال |
-| `deleteAt` | `str` | حذف شده؟ |
+<div dir="rtl">
 
-### `WatterBill` — وب سرویس قبض آب
+**نکته:** مقدارهای `codeType`: کد شناسایی تبعه = ۱، فیدا = ۲، شناسه فراگیر ناجا = ۳ و کد یکتا = ۴.
 
-**کاربرد:** وضعیت پرداخت قبوض آب مشترکین را بررسی و اطلاعات دقیق از بدهی‌ها و پرداخت‌های انجام‌شده ارائه می‌دهد
+### وب سرویس قبض آب — WatterBill
 
-**فایل:** [watter_bill.py](services/watter_bill.py) — **تابع:** `watter_bill()`
+بررسی وضعیت پرداخت و بدهی قبض آب.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `bill_id` | `str` | بله | شناسه قبض | `"1100151403410"` |
+| `bill_id` | رشته | بله | شناسه قبض | `1100151403410` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import watter_bill
@@ -3082,12 +3016,16 @@ from apiir import watter_bill
 result = watter_bill("1100151403410")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["amount"], result["data"]["payID"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -3098,26 +3036,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `amount` | `int` | مبلغ |
-| `billID` | `str` | شناسه قبض |
-| `payID` | `str` | شناسه پرداخت |
-| `date` | `str` | تاریخ |
+<div dir="rtl">
 
-### `WatterBillInfo` — وب سرویس قبض آب با جزئیات
+**نکته:** املای نام سرویس همان املای رسمی OpenAPI است.
 
-**کاربرد:** وضعیت پرداخت قبوض آب مشترکین به همراه مشخصات استعلام می نماید
+### وب سرویس قبض آب با جزئیات — WatterBillInfo
 
-**فایل:** [watter_bill_info.py](services/watter_bill_info.py) — **تابع:** `watter_bill_info()`
+وضعیت پرداخت قبض آب به‌همراه مشخصات مشترک.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `bill_id` | `str` | بله | شناسه قبض | `"1100151403410"` |
+| `bill_id` | رشته | بله | شناسه قبض | `1100151403410` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import watter_bill_info
@@ -3125,12 +3056,16 @@ from apiir import watter_bill_info
 result = watter_bill_info("1100151403410")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["amount"], result["data"]["payID"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -3157,28 +3092,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `info` | `dict` | — |
-| `print` | `str` | — |
-| `amount` | `int` | مبلغ |
-| `billID` | `str` | شناسه قبض |
-| `payID` | `str` | شناسه پرداخت |
-| `date` | `str` | تاریخ |
+<div dir="rtl">
 
-### `GasBill` — وب سرویس قبض گاز
+**نکته:** املای نام سرویس همان املای رسمی OpenAPI است.
 
-**کاربرد:** وضعیت پرداخت و بدهی‌های قبوض گاز مشترکین را به‌صورت دقیق ارائه می‌کند
+### وب سرویس قبض گاز — GasBill
 
-**فایل:** [gas_bill.py](services/gas_bill.py) — **تابع:** `gas_bill()`
+بررسی وضعیت پرداخت و بدهی قبض گاز.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `bill_id` | `str` | بله | شناسه قبض | `"1100151403410"` |
+| `bill_id` | رشته | بله | شناسه قبض | `1100151403410` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import gas_bill
@@ -3186,12 +3112,16 @@ from apiir import gas_bill
 result = gas_bill("1100151403410")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["amount"], result["data"]["payID"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -3202,26 +3132,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `amount` | `int` | مبلغ |
-| `billID` | `str` | شناسه قبض |
-| `payID` | `str` | شناسه پرداخت |
-| `date` | `str` | تاریخ |
+<div dir="rtl">
 
-### `GasBillInfo` — وب سرویس قبض گاز با جزئیات
+### وب سرویس قبض گاز با جزئیات — GasBillInfo
 
-**کاربرد:** وضعیت پرداخت و بدهی های قبوض گاز مشترکین به همراه مشخصات اشتراک را استعلام می نماید
+وضعیت پرداخت قبض گاز به‌همراه مشخصات اشتراک.
 
-**فایل:** [gas_bill_info.py](services/gas_bill_info.py) — **تابع:** `gas_bill_info()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `bill_id` | `str` | بله | شناسه اشتراک | `"1100151403410"` |
+| `bill_id` | رشته | بله | شناسه اشتراک | `1100151403410` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import gas_bill_info
@@ -3229,12 +3150,16 @@ from apiir import gas_bill_info
 result = gas_bill_info("1100151403410")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["amount"], result["data"]["payID"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -3261,28 +3186,19 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `info` | `dict` | — |
-| `print` | `str` | — |
-| `amount` | `int` | مبلغ |
-| `billID` | `str` | شناسه قبض |
-| `payID` | `str` | شناسه پرداخت |
-| `date` | `str` | تاریخ |
+<div dir="rtl">
 
-### `PowerBill` — وب سرویس قبض برق
+**نکته:** در این سرویس، `billID` شناسه اشتراک است.
 
-**کاربرد:** اطلاعات مربوط به وضعیت پرداخت قبوض برق و بدهی‌های مشترک را ارائه می‌دهد
+### وب سرویس قبض برق — PowerBill
 
-**فایل:** [power_bill.py](services/power_bill.py) — **تابع:** `power_bill()`
+بررسی وضعیت پرداخت و بدهی قبض برق.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `bill_id` | `str` | بله | شناسه قبض | `"1100151403410"` |
+| `bill_id` | رشته | بله | شناسه قبض | `1100151403410` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import power_bill
@@ -3290,12 +3206,16 @@ from apiir import power_bill
 result = power_bill("1100151403410")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["amount"], result["data"]["payID"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -3306,26 +3226,17 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `amount` | `int` | مبلغ |
-| `billID` | `str` | شناسه قبض |
-| `payID` | `str` | شناسه پرداخت |
-| `date` | `str` | تاریخ |
+<div dir="rtl">
 
-### `PowerBillInfo` — وب سرویس قبض برق با جزئیات
+### وب سرویس قبض برق با جزئیات — PowerBillInfo
 
-**کاربرد:** اطلاعات مربوط به وضعیت پرداخت قبوض برق + مشخصات مشترک را استعلام می نماید
+وضعیت پرداخت قبض برق به‌همراه مشخصات مشترک.
 
-**فایل:** [power_bill_info.py](services/power_bill_info.py) — **تابع:** `power_bill_info()`
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه‌مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `bill_id` | `str` | بله | شناسه قبض | `"1100151403410"` |
+| `bill_id` | رشته | بله | شناسه قبض | `1100151403410` |
 
-**نمونه کد:**
+</div>
 
 ```python
 from apiir import power_bill_info
@@ -3333,12 +3244,16 @@ from apiir import power_bill_info
 result = power_bill_info("1100151403410")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")
-else:
-    print(result["data"])
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["amount"], result["data"]["payID"], sep=" | ")
 ```
 
-**نمونه‌ی `data`** (نوع: `dict`):
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -3365,138 +3280,184 @@ else:
 }
 ```
 
-| کلید `data` | نوع | توضیح |
-|---|---|---|
-| `info` | `dict` | — |
-| `print` | `str` | — |
-| `amount` | `int` | مبلغ |
-| `billID` | `str` | شناسه قبض |
-| `payID` | `str` | شناسه پرداخت |
-| `date` | `str` | تاریخ |
+<div dir="rtl">
+
+### وب سرویس قبض موبایل — MobileBill
+
+بررسی وضعیت پرداخت و بدهی قبض موبایل.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `mobile` | رشته | بله | شماره موبایل | `09120000000` |
+
+</div>
+
+```python
+from apiir import mobile_bill
+
+result = mobile_bill("09120000000")
+
+if not result["success"]:
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["amount"], result["data"]["payID"], sep=" | ")
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "amount": 125000,
+  "billID": "1100151403410",
+  "payID": "12500134",
+  "date": "1403/08/01"
+}
+```
+
+<div dir="rtl">
+
+### وب سرویس قبض تلفن ثابت — TelBill
+
+بررسی وضعیت پرداخت و بدهی قبض تلفن ثابت.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `tel` | رشته | بله | شماره تلفن ثابت همراه با کد شهر | `02188001111` |
+
+</div>
+
+```python
+from apiir import tel_bill
+
+result = tel_bill("02188001111")
+
+if not result["success"]:
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print(result["data"]["amount"], result["data"]["payID"], sep=" | ")
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "amount": 125000,
+  "billID": "1100151403410",
+  "payID": "12500134",
+  "date": "1403/08/01"
+}
+```
+
+<div dir="rtl">
 
 ---
 
 ## ۷. سناریوهای پرکاربرد
 
-الگوی ثابت هر سناریو: **اعتبارسنجی ورودی** قبل از ارسال (تا اعتبار حساب بابت درخواست نامعتبر مصرف نشود) → **یک فراخوانی** → بررسی `success` → تفسیر `data` مطابق نوع آن در OpenAPI → پیام مناسب به کاربر. پس از `success is False` برنامه پیام را نمایش می‌دهد و **متوقف می‌شود**؛ هیچ فراخوانی خودکار دوم، fallback خودکار به سرویس دیگر یا تلاش مجدد وجود ندارد.
+الگوی هر سناریو یکی است: بررسی ورودی، یک فراخوانی، بررسی `success` و سپس استفاده از `data`. اگر نتیجه ناموفق بود، برنامه پیام را نشان می‌دهد و متوقف می‌شود.
 
-### ۷.۱ الگوی پایه با `data` از نوع `bool` — `Shahkar`
+### ارسال کد تایید پیامکی — SmsOTP
 
-```python
-import re
+کد با `secrets` ساخته و با زمان انقضا نگه‌داری می‌شود. متغیر `store` فقط برای تست است؛ در محیط اصلی از Redis یا session استفاده کنید.
 
-from apiir import shahkar
-
-
-def verify_owner(national_code: str, mobile: str) -> bool:
-    # اعتبارسنجی ورودی قبل از ارسال
-    if not re.fullmatch(r"\d{10}", national_code) or not re.fullmatch(r"09\d{9}", mobile):
-        print("ورودی نامعتبر است.")
-        return False
-
-    result = shahkar(national_code, mobile, False)   # یک فراخوانی
-
-    if not result["success"]:                        # شکست یعنی توقف
-        print(f"❌ {result['message']} (code: {result['code']})")
-        return False
-
-    if result["data"] is True:                       # تفسیر data (bool)
-        print("✅ شماره موبایل متعلق به این کد ملی است.")
-        return True
-
-    print("❌ شماره موبایل با کد ملی تطابق ندارد.")
-    return False
-```
-
-### ۷.۲ الگوی پایه با `data` عددی — `SendSms`
-
-```python
-from apiir import send_sms
-
-
-def notify(mobiles: list, text: str) -> None:
-    # اعتبارسنجی ورودی قبل از ارسال
-    mobiles = [m for m in mobiles if m.startswith("09") and len(m) == 11]
-    if not mobiles or not text.strip():
-        print("شماره یا متن معتبر نیست.")
-        return
-
-    result = send_sms(text, mobiles)                 # یک فراخوانی
-
-    if not result["success"]:                        # شکست یعنی توقف
-        print(f"❌ {result['message']} (code: {result['code']})")
-        return
-
-    if result["data"] is not None:                   # تفسیر data (int)
-        print(f"✅ ارسال انجام شد. مقدار برگشتی سرویس: {result['data']}")
-```
-
-### ۷.۳ الگوی پایه با `data` از نوع آبجکت — `PersonInfo`
+</div>
 
 ```python
 import re
-
-from apiir import person_info
-
-
-def fetch_person(national_code: str, birth_date: str) -> dict:
-    # اعتبارسنجی ورودی قبل از ارسال
-    if not re.fullmatch(r"\d{10}", national_code) or not re.fullmatch(r"\d{4}/\d{1,2}/\d{1,2}", birth_date):
-        print("ورودی نامعتبر است.")
-        return {}
-
-    result = person_info(national_code, birth_date)  # یک فراخوانی
-
-    if not result["success"]:                        # شکست یعنی توقف
-        print(f"❌ {result['message']} (code: {result['code']})")
-        return {}
-
-    person = result["data"] or {}                    # تفسیر data (dict)
-    print(f"✅ {person.get('firstName')} {person.get('lastName')} — فرزند {person.get('fatherName')}")
-    return person
-```
-
-### ۷.۴ الگوی مقدار با انقضا — کد یک‌بارمصرف با `SmsOTP`
-
-کد سمت برنامه با `secrets` تولید می‌شود، با زمان انقضا ذخیره می‌شود (در Django یا Flask: session یا Redis؛ dict درون‌حافظه‌ای زیر فقط برای تست است)، بررسی ورودی کاربر شامل مقایسه + انقضا + حذف پس از مصرف است و ارسال مجدد محدودیت زمانی دارد.
-
-> **هشدار:** کد را در پاسخ HTTP یا لاگ برنامه برنگردانید.
-
-```python
 import secrets
 import time
 
 from apiir import sms_otp
 
-_store = {}  # فقط برای تست؛ در محیط عملیاتی از session یا Redis استفاده کنید
-TTL, RESEND_AFTER = 120, 60
+store = {}
 
+def send_code(mobile):
+    if not re.fullmatch(r"09\d{9}", mobile):
+        return "شماره موبایل درست نیست."
+    if time.time() - store.get(mobile, {}).get("sent_at", 0) < 120:
+        return "کمی بعد دوباره درخواست دهید."
+    code = str(secrets.randbelow(900000) + 100000)
+    result = sms_otp(code, mobile)
+    if not result["success"] or not result["data"]:
+        return result["message"] or "کد ارسال نشد."
+    store[mobile] = {"code": code, "sent_at": time.time(), "expires_at": time.time() + 180}
+    return "کد تایید ارسال شد."
 
-def send_code(mobile: str) -> bool:
-    if not (mobile.startswith("09") and len(mobile) == 11):
-        return False
-    prev = _store.get(mobile)
-    if prev and time.time() - prev["sent"] < RESEND_AFTER:
-        return False                                  # محدودیت ارسال مجدد
-    code = f"{secrets.randbelow(10**6):06d}"
-    result = sms_otp(code, mobile)                    # یک فراخوانی
-    if not result["success"]:                         # شکست یعنی توقف
-        print(f"❌ {result['message']} (code: {result['code']})")
-        return False
-    _store[mobile] = {"code": code, "sent": time.time()}
-    return True
-
-
-def check_code(mobile: str, user_input: str) -> bool:
-    item = _store.pop(mobile, None)                   # حذف پس از مصرف
-    return bool(item) and time.time() - item["sent"] <= TTL and secrets.compare_digest(item["code"], user_input)
+print(send_code("09120000000"))
 ```
+
+<div dir="rtl">
+
+هنگام بررسی کد، زمان انقضا را کنترل کنید و کد را پس از اولین استفاده‌ی موفق حذف کنید. کد را هرگز در پاسخ HTTP یا لاگ نیاورید.
+
+### ارسال پیامک خدماتی — SendSms
+
+شماره‌ها پیش از ارسال بررسی می‌شوند تا برای درخواست نادرست هزینه‌ای پرداخت نشود.
+
+</div>
+
+```python
+import re
+
+from apiir import send_sms
+
+mobiles = ["09120001111", "09120002222"]
+if not all(re.fullmatch(r"09\d{9}", mobile) for mobile in mobiles):
+    raise SystemExit("یکی از شماره‌ها درست نیست.")
+
+result = send_sms("بسته شما ارسال شد", mobiles)
+
+if not result["success"]:
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("پیامک ثبت شد. مقدار نتیجه:", result["data"])
+```
+
+<div dir="rtl">
+
+### نمایش نام دارنده‌ی شبا — IbanInfo
+
+پیش از واریز وجه، نام دارنده و بانک شبا را به کاربر نشان دهید.
+
+</div>
+
+```python
+import re
+
+from apiir import iban_info
+
+iban = "IR820540102680020817909002"
+if not re.fullmatch(r"IR\d{24}", iban):
+    raise SystemExit("شماره شبا درست نیست.")
+
+result = iban_info(iban)
+
+if not result["success"] or result["data"] is None:
+    raise SystemExit(result["message"] or "اطلاعاتی پیدا نشد.")
+
+info = result["data"]
+print("دارنده:", info["name"])
+print("بانک:", info["bankName"])
+print("شبا فعال است." if info["active"] else "شبا فعال نیست.")
+```
+
+<div dir="rtl">
 
 ---
 
-## ۸. تست بدون هزینه
+## ۸. بررسی اتصال و کلید
 
-سرویس `Echo` روی `https://s.api.ir/api/sandbox/echo` **بدون هزینه و بدون نیاز به اعتبار** است و برای بررسی صحت کلید، باز بودن مسیر شبکه و درستی نصب به کار می‌رود. این مسیر در OpenAPI وجود دارد و تابع [echo.py](services/echo.py) برای آن ساخته شده است.
+سرویس `Echo` رایگان است و ساختار پاسخ آن با بقیه یکسان است:
+
+</div>
 
 ```python
 from apiir import echo
@@ -3504,71 +3465,56 @@ from apiir import echo
 result = echo("علی")
 
 if not result["success"]:
-    print(f"❌ {result['message']} (code: {result['code']})")   # مسیر شبکه یا نصب مشکل دارد
-elif result["data"]["tokenStatus"] is True:
-    print("✅ اتصال برقرار و کلید معتبر است:", result["data"]["greeting"])
-else:
-    print("⚠️ اتصال برقرار است اما کلید تنظیم نشده یا نامعتبر است.")
+    raise SystemExit(result["message"] or "درخواست ناموفق بود.")
+
+print("اتصال و کلید درست است." if result["data"]["tokenStatus"] else "کلید را در APIIR_TOKEN تنظیم کنید.")
 ```
 
-سه حالت را از هم جدا کنید: `success = False` یعنی مسیر شبکه یا نصب مشکل دارد؛ `success = True` و `data.tokenStatus = False` یعنی اتصال برقرار است اما کلید تنظیم نشده یا نامعتبر است (بخش ۹)؛ `data.tokenStatus = True` یعنی همه چیز آماده‌ی استفاده است.
+<div dir="rtl">
+
+- **اتصال:** اگر `success` برابر `true` بود، ارتباط با سرور برقرار است.
+- **کلید:** درستی کلید فقط از `data.tokenStatus` معلوم می‌شود، چون `Echo` با کلید نامعتبر هم پاسخ موفق می‌دهد.
 
 ---
 
 ## ۹. مدیریت خطا
 
-**قاعده‌ی تفسیر خروجی:** فقط `success` را بررسی کنید.
+فقط `success` را بررسی کنید. دلیل ناموفق بودن در `message` و معادل عددی آن در `code` است. از مقدار `code` نمی‌توان فهمید که درخواست به سرور رسیده است یا نه.
 
-- `success = True` یعنی پاسخ پردازش شده و قابل استفاده است و `data` نتیجه‌ی موردنظر را دارد.
-- هر چیزی غیر از آن یعنی ناموفق؛ دلیل در `message` و معادل عددی همان دلیل در `code` است.
-- مقدار `code` (از جمله `0`) رسیدن یا نرسیدن درخواست به سرور را تعیین نمی‌کند.
-- `code = 401` یعنی مشکل کلید (تنظیم‌نشده، نامعتبر یا خارج از IP مجاز).
-
-OpenAPI رسمی جدولی از کدهای خطا تعریف نکرده است؛ بنابراین این SDK هیچ کد خطای دیگری را تفسیر نمی‌کند و متن `message` سرویس را عیناً برمی‌گرداند.
-
-کد HTTP در این SDK وجود ندارد. همه‌ی پاسخ‌ها، حتی ۴۰۱ یا ۵۰۰، با همان قالب `success / code / message / data` برمی‌گردند.
-
-**خطاهای رایج:**
-
-| نشانه | علت | راه‌حل |
+| نشانه | علت احتمالی | راه‌حل |
 |---|---|---|
-| `code = 401` | توکن تنظیم‌نشده یا نامعتبر | `APIIR_TOKEN` را تنظیم کنید یا کلید جدید در `https://p.api.ir` بسازید |
-| `message` شامل `ConnectionError` یا `Max retries` | مسیر خروجی سرور به `s.api.ir` بسته است | فایروال یا پراکسی سرور را بررسی کنید |
-| `message` شامل `SSLError` یا `CERTIFICATE_VERIFY_FAILED` | گواهی‌های ریشه‌ی سیستم قدیمی است | `pip install --upgrade certifi` — نه خاموش کردن `SSL_VERIFY` |
-| `message` شامل `timed out` | مهلت پاسخ تمام شده | `timeout=` بزرگ‌تر در همان فراخوانی |
+| کد `401` | کلید تنظیم نشده، نامعتبر یا محدود به IP دیگر است | کلید را از `https://p.api.ir` دوباره کپی و محدودیت IP آن را بررسی کنید |
+| پیام خطای اتصال یا DNS | مسیر خروجی سرور شما به `s.api.ir` بسته است | فایروال یا پروکسی سرور را بررسی کنید |
+| پیام خطای گواهی SSL | گواهی‌های سرور شما قدیمی است | به‌روزرسانی بسته‌ی `certifi` |
+| پایان زمان انتظار | پاسخ در زمان تعیین‌شده نرسیده است | مقدار Timeout همان فراخوانی را بیشتر کنید |
+| پیام `No module named apiir` | بسته در همان محیط مجازی نصب نشده است | محیط مجازی را فعال و دستور نصب را دوباره اجرا کنید |
 
-> **پرهیز از حلقه‌ی بی‌نهایت:** هر فراخوانی هزینه دارد. retry خودکار توصیه نمی‌شود؛ پس از `success = False` پیام را نمایش دهید و متوقف شوید.
+> پس از پاسخ ناموفق، درخواست را خودکار تکرار نکنید؛ هر فراخوانی ممکن است از اعتبار حساب کم کند. پیام را به کاربر نشان دهید و منتظر تصمیم او بمانید.
 
 ---
 
 ## ۱۰. نکات امنیتی و عملیاتی
 
-- **فقط سمت سرور.** این SDK فقط در Django، Flask، FastAPI یا سرویس پس‌زمینه اجرا شود و هرگز در برنامه‌ی توزیع‌شده به کاربر نهایی (اپ دسکتاپ با Tkinter/PyQt، اسکریپت توزیع‌شده یا فایل PyInstaller) قرار نگیرد؛ توکن از فایل توزیع‌شده قابل استخراج است.
-- **توکن را در گیت نگذارید.** از متغیر محیطی یا فایل `.env` خارج از مخزن استفاده کنید.
-- **پس از تحویل پروژه کلید را حذف کنید** و مالک پروژه کلید خودش را در `https://p.api.ir` بسازد.
-- **قفل ضد ارسال دوباره** روی فرم‌ها بگذارید تا یک درخواست چند بار ارسال نشود.
-- **ورودی کاربر را قبل از ارسال اعتبارسنجی کنید** (بخش ۷) تا اعتبار حساب بابت درخواست نامعتبر مصرف نشود.
-- **این SDK همگام (sync) است.** در کد async آن را با `asyncio.to_thread` یا `run_in_executor` صدا بزنید:
-
-```python
-import asyncio
-
-from apiir import shahkar
-
-result = await asyncio.to_thread(shahkar, "0010007700", "09120000000", False)
-```
+- **سمت سرور:** کلید را در برنامه‌ی دسکتاپ، خروجی PyInstaller یا نوت‌بوک عمومی قرار ندهید.
+- **نگه‌داری کلید:** فایل دارای کلید واقعی را در گیت قرار ندهید و از متغیر محیطی استفاده کنید.
+- **کد async:** توابع SDK مسدودکننده‌اند؛ در FastAPI و کد async آن‌ها را با `asyncio.to_thread` اجرا کنید.
+- **ورودی کاربر:** پیش از ارسال، قالب کد ملی، موبایل، شبا و کد پستی را بررسی کنید.
+- **ارسال دوباره‌ی فرم:** پس از کلیک، دکمه را غیرفعال کنید تا یک کاربر چند درخواست هم‌زمان نفرستد.
+- **محدودیت IP:** برای کلیدهای سرور، محدودیت IP را در پنل فعال کنید.
+- **مالکیت کلید:** پس از تحویل پروژه، کلید خود را حذف کنید تا مالک پروژه کلید خودش را بسازد.
 
 ---
 
 ## ۱۱. پشتیبانی و منابع
 
-| منبع | آدرس |
-|---|---|
-| پنل کاربری | `https://p.api.ir` |
-| نمونه‌کد سایر زبان‌ها | `https://s.api.ir/code` |
-| OpenAPI به‌روز | `https://s.api.ir/json` |
-| مستندات Postman | `https://documenter.getpostman.com/view/40733477/2sAYJ7gJsi` |
-| وضعیت و اپتایم سرویس‌ها | `https://status.api.ir/status/api-ir` |
-| ایمیل | `info@api.ir` |
-| تلفن | `90002244` |
-| وب‌سایت | `https://api.ir` |
+- وب‌سایت `https://api.ir`
+- پنل کاربری `https://p.api.ir`
+- نمونه‌کد زبان‌ها `https://s.api.ir/code`
+- نسخه‌ی به‌روز OpenAPI در `https://s.api.ir/json`
+- مستندات Postman در `https://documenter.getpostman.com/view/40733477/2sAYJ7gJsi`
+- وضعیت سرویس‌ها `https://status.api.ir/status/api-ir`
+- ایمیل `info@api.ir`
+- تلفن `90002244`
+- مخزن `https://github.com/api-ir/python-sdk`
+
+</div>

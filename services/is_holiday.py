@@ -1,31 +1,23 @@
 """
-API.IR Python SDK — استعلام تعطیلی امروز
-
+API.IR Python SDK
+استعلام تعطیلی امروز
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/IsHoliday"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def is_holiday(
-    weekend: bool = True,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def is_holiday(weekend: Optional[bool] = None, timeout: Optional[int] = None) -> ApiResult:
     """
-    استعلام تعطیلی امروز
+    تعیین تعطیل بودن امروز برای اجرا یا توقف سرویس‌ها
 
-    این وب سرویس وضعیت تعطیل بودن امروز را تعیین می کند و برای اجرا یا توقف برخی سرویس ها در روز های تعطیل کاربرد دارد
-
-    :param weekend: تعطیلات آخر هفته هم لحاظ شود؟ (اختیاری؛ پیش‌فرض True)
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data از نوع bool است
+    :param weekend: تعطیلات آخر هفته هم در نظر گرفته شود
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: مقدار result["data"] برابر True یعنی امروز تعطیل است
     """
     return request(URL, {
         "weekend": weekend,
-    }, timeout=timeout)
+    }, timeout)

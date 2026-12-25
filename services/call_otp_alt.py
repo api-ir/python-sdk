@@ -1,34 +1,25 @@
 """
-API.IR Python SDK — وب سرویس OTP تلفنی alt
-
+API.IR Python SDK
+وب سرویس OTP تلفنی alt
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/CallOTPalt"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def call_otp_alt(
-    code: str,
-    number: str,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def call_otp_alt(code: str, number: str, timeout: Optional[int] = None) -> ApiResult:
     """
-    وب سرویس OTP تلفنی alt
+    اعلام کد یک‌بارمصرف با تماس تلفنی روی شبکه‌ی مجزا، پشتیبان CallOTP
 
-    تماس با قابلیت هایی که دارد به عنوان گزینه پشتیبان برای پیامک نیز می باشد. سرویس CallOTPalt با شبکه مجزا به عنوان گزینه پشتیبان سرویس CallOTP می باشد
-
-    :param code: کد یکبار مصرف یا OTP
-    :param number: شماره موبایل 09121112222 یا تلفن ثابت به فرمت 02122228888
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data از نوع bool است
+    :param code: کد یک‌بارمصرف
+    :param number: شماره موبایل یا تلفن ثابت
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: مقدار result["data"] برابر True یعنی تماس ثبت شد
     """
     return request(URL, {
         "code": code,
         "number": number,
-    }, timeout=timeout)
+    }, timeout)

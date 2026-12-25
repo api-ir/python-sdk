@@ -1,35 +1,23 @@
 """
-API.IR Python SDK — وب سرویس قبض برق
-
+API.IR Python SDK
+وب سرویس قبض برق
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/PowerBill"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def power_bill(
-    bill_id: str,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def power_bill(bill_id: str, timeout: Optional[int] = None) -> ApiResult:
     """
-    وب سرویس قبض برق
-
-    اطلاعات مربوط به وضعیت پرداخت قبوض برق و بدهی‌های مشترک را ارائه می‌دهد. این سرویس به مشترکین کمک می‌کند تا از وضعیت مصرف و پرداخت‌های خود به‌صورت دقیق مطلع شوند و مدیریت بهتری روی قبوض برق خود داشته باشند.
+    بررسی وضعیت پرداخت و بدهی قبض برق
 
     :param bill_id: شناسه قبض
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data یک dict با کلیدهای زیر است:
-        - amount (int): مبلغ
-        - billID (str): شناسه قبض
-        - payID (str): شناسه پرداخت
-        - date (str): تاریخ
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: نتیجه در result["data"]، مثل result["data"]["amount"]
     """
     return request(URL, {
         "billID": bill_id,
-    }, timeout=timeout)
+    }, timeout)

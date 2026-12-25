@@ -1,37 +1,23 @@
 """
-API.IR Python SDK — وب سرویس قبض آب با جزئیات
-
+API.IR Python SDK
+وب سرویس قبض آب با جزئیات
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/WatterBillInfo"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def watter_bill_info(
-    bill_id: str,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def watter_bill_info(bill_id: str, timeout: Optional[int] = None) -> ApiResult:
     """
-    وب سرویس قبض آب با جزئیات
-
-    وضعیت پرداخت قبوض آب مشترکین به همراه مشخصات استعلام می نماید. این سرویس برای تسهیل مدیریت پرداخت ها و جلوگیری از قطعی خدمات آب کاربرد دارد.
+    وضعیت پرداخت قبض آب به‌همراه مشخصات مشترک
 
     :param bill_id: شناسه قبض
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data یک dict با کلیدهای زیر است:
-        - info (dict با کلیدهای ownerName، address، postalCode، usageType، meterNumber، fileNumber، city، capacity، previousReadDate، currentReadDate، currentConsumption، previousNumber، currentNumber)
-        - print (str)
-        - amount (int): مبلغ
-        - billID (str): شناسه قبض
-        - payID (str): شناسه پرداخت
-        - date (str): تاریخ
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: نتیجه در result["data"]، مثل result["data"]["amount"]
     """
     return request(URL, {
         "billID": bill_id,
-    }, timeout=timeout)
+    }, timeout)

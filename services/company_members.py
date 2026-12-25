@@ -1,33 +1,23 @@
 """
-API.IR Python SDK — استعلام اعضای هیئت مدیره
-
+API.IR Python SDK
+استعلام اعضای هیئت مدیره
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/CompanyMembers"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def company_members(
-    national_id: str,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def company_members(national_id: str, timeout: Optional[int] = None) -> ApiResult:
     """
-    استعلام اعضای هیئت مدیره
-
-    فهرست اعضای هیئت مدیره یک شرکت یا سازمان را همراه با اطلاعات مربوط به سمت‌ها و وضعیت آنها ارائه می‌دهد. این سرویس برای بررسی ساختار مدیریتی و بازرسین و هیئت مدیره کاربرد دارد.
+    فهرست اعضای هیئت مدیره و سهامداران شرکت با سمت‌ها
 
     :param national_id: شناسه ملی شرکت
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data یک dict با کلیدهای زیر است:
-        - boardMembers (list[dict] با کلیدهای nationalID، firstName، lastName، roleCode، roleName): اعضاء شرکت
-        - shareHolders (list[dict] با کلیدهای nationalID، firstName، lastName، percentage): سهامدار
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: نتیجه در result["data"]، مثل result["data"]["boardMembers"]
     """
     return request(URL, {
         "nationalID": national_id,
-    }, timeout=timeout)
+    }, timeout)

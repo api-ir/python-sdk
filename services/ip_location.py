@@ -1,45 +1,23 @@
 """
-API.IR Python SDK — وب سرویس تشخیص موقعیت IP
-
+API.IR Python SDK
+وب سرویس تشخیص موقعیت IP
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/IPLocation"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def ip_location(
-    ip: str,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def ip_location(ip: str, timeout: Optional[int] = None) -> ApiResult:
     """
-    وب سرویس تشخیص موقعیت IP
+    دریافت موقعیت جغرافیایی یک IP
 
-    لوکیشن یک IP را بر می گرداند
-
-    :param ip: آی پی ورژن 4
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data یک dict با کلیدهای زیر است:
-        - query (str): آی پی استعلام شده
-        - status (str): وضعیت
-        - country (str): کشور
-        - countryCode (str): کد کشور
-        - region (str): کد منطقه
-        - regionName (str): نام منطقه
-        - city (str): شهر
-        - zip (str): کد پستی
-        - lat (float): طول جغرافیایی
-        - lon (float): عرض جغرافیایی
-        - timezone (str): منطقه
-        - isp (str): آی اس پی
-        - org (str): سازمان
-        - as (str): شناسه بین‌المللی سیستم شبکه
+    :param ip: نشانی IP نسخه‌ی ۴
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: نتیجه در result["data"]، مثل result["data"]["country"]
     """
     return request(URL, {
         "ip": ip,
-    }, timeout=timeout)
+    }, timeout)

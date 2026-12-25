@@ -1,34 +1,25 @@
 """
-API.IR Python SDK — تطبیق کد ملی با شبا پرو (سیاح)
-
+API.IR Python SDK
+تطبیق کد ملی با شبا پرو (سیاح)
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/IbanMatchPro"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def iban_match_pro(
-    national_code: str,
-    iban: str,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def iban_match_pro(national_code: str, iban: str, timeout: Optional[int] = None) -> ApiResult:
     """
-    تطبیق کد ملی با شبا پرو (سیاح)
-
-    سرویس تطبیق شماره شبا و کد ملی **بدون تاریخ تولد** امکان اعتبارسنجی مالک حساب بانکی را به‌صورت سریع و امن برای کسب‌وکارها فراهم می‌کند. این API با دریافت شماره شبا و کد ملی، تطابق یا عدم تطابق اطلاعات را به‌صورت شفاف در خروجی اعلام می‌کند و به کاهش خطا، تقلب و ریسک‌های مالی کمک می‌نماید. استفاده از این سرویس در فرآیندهای KYC، پرداخت، تسویه‌حساب و پذیرش مشتریان بسیار کاربردی است. کسب‌وکارها با بهره‌گیری از این سرویس می‌توانند اعتماد کاربران را افزایش داده و فرآیندهای مالی خود را مطابق با الزامات نظارتی و بانکی به‌صورت هوشمند مدیریت کنند.
+    تطبیق شبا با کد ملی بدون تاریخ تولد (سیاح)
 
     :param national_code: کد ملی
-    :param iban: شماره شبا 26 رقمی به فرمت IR000000000000000000000000
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data از نوع bool است
+    :param iban: شماره شبا ۲۶ نویسه‌ای با پیشوند IR
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: مقدار result["data"] برابر True یعنی تطابق دارد
     """
     return request(URL, {
         "nationalCode": national_code,
         "iban": iban,
-    }, timeout=timeout)
+    }, timeout)

@@ -1,10 +1,11 @@
 """
-API.IR Python SDK — هسته
-تنها فایلی که درخواست HTTP ارسال می‌کند
+API.IR Python SDK
+هسته؛ تنها فایلی که درخواست HTTP ارسال می‌کند
 
 https://api.ir
 """
 
+import re
 from typing import Any, Dict, Optional
 
 import requests
@@ -19,8 +20,12 @@ if not config.SSL_VERIFY:
 
 ApiResult = Dict[str, Any]
 
-# پیام پیش‌فرض خطا وقتی سرویس پیامی نداده باشد
+# پیام پیش‌فرض خطا پیش از دریافت پاسخ سرور
 DEFAULT_MESSAGE = "درخواست ناموفق بود."
+
+# پیام کلیدی که قابل قرار گرفتن در هدر نیست؛ مقدار کلید در پیام نمی‌آید
+INVALID_TOKEN_MESSAGE = "کلید قالب درستی ندارد؛ آن را دوباره از پنل https://p.api.ir کپی کنید."
+
 
 
 def error(message: str, code: int = 0) -> ApiResult:
@@ -39,52 +44,45 @@ def request(url: str, payload: Dict[str, Any], timeout: Optional[int] = None) ->
 
     :param url: آدرس کامل و ثابت سرویس
     :param payload: بدنه‌ی درخواست
-    :param timeout: مهلت پاسخ به ثانیه — از سرویس می‌آید؛ None یعنی مقدار سراسری
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
     :return: dict با کلیدهای success / code / message / data
     """
     # ۱) نمونه‌ی خروجی — قبل از try ساخته می‌شود و در هر شرایطی همین برگردانده می‌شود
     result = error(DEFAULT_MESSAGE)
 
-    headers = {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "Authorization": f"Bearer {config.TOKEN}",
-    }
-
     try:
         # ۲) ارتباط با سرور
+        # کلید با نویسه‌ی غیرمجاز پیش از ارسال رد می‌شود، چون متن خطای requests مقدار هدر را دارد
+        token = str(config.TOKEN or "").strip()
+        if not re.fullmatch("[ -~]*", token):
+            raise ValueError(INVALID_TOKEN_MESSAGE)
+
+        # پارامترهای بدون مقدار ارسال نمی‌شوند
         response = requests.post(
             url,
-            json=payload,
-            headers=headers,
-            timeout=timeout or config.TIMEOUT,
+            json={key: value for key, value in payload.items() if value is not None},
+            headers={"Accept": "application/json", "Authorization": f"Bearer {token}"},
+            timeout=config.TIMEOUT if timeout is None else timeout,
             verify=config.SSL_VERIFY,
         )
 
-        # پاسخ سرور، با هر کد HTTP، به قالب استاندارد تبدیل می‌شود
+        # پاسخ سرور، با هر کد HTTP، با همان نام و مقدار OpenAPI برمی‌گردد
         # JSON نامعتبر یا خارج از قالب → استثنا → except
         envelope = response.json()
 
-        if not isinstance(envelope, dict):
+        if not isinstance(envelope, dict) or "success" not in envelope:
             raise ValueError("پاسخ سرور قالب استاندارد ندارد.")
 
-        success = envelope.get("success") is True
         code = int(envelope.get("code") or 0)
-        data = envelope.get("data")
-        message = envelope.get("message") or None
-
-        # کاربر هرگز نباید خطای بی‌پیام ببیند
-        if not success and message is None:
-            message = DEFAULT_MESSAGE
 
         # پر کردن result — آخرین دستور داخل try
-        result["success"] = success
+        result["success"] = envelope["success"] is True
         result["code"] = code
-        result["message"] = message
-        result["data"] = data
+        result["message"] = envelope.get("message")
+        result["data"] = envelope.get("data")
 
     except Exception as exc:
-        # ۳) هر خطایی (اتصال، مهلت پاسخ، SSL، JSON نامعتبر) — فقط message پر می‌شود
+        # ۳) هر خطایی (اتصال، Timeout، SSL، JSON نامعتبر) — فقط message پر می‌شود
         result["message"] = str(exc) or type(exc).__name__
 
     # ۴) تنها نقطه‌ی بازگشت

@@ -1,34 +1,25 @@
 """
-API.IR Python SDK — استعلام سامانه ثنا
-
+API.IR Python SDK
+استعلام سامانه ثنا
 https://api.ir
 """
+from typing import Optional
 
-from .. import config
 from ..core import ApiResult, request
 
 URL = "https://s.api.ir/api/sw1/Sana"
 
-# مهلت پیش‌فرض این سرویس به ثانیه — استعلام سبک، از تنظیم سراسری
-TIMEOUT = config.TIMEOUT
 
-
-def sana(
-    national_code: str,
-    is_company: bool,
-    timeout: int = TIMEOUT,
-) -> ApiResult:
+def sana(national_code: str, is_company: bool, timeout: Optional[int] = None) -> ApiResult:
     """
-    استعلام سامانه ثنا
-
-    این وب سرویس با دریافت شماره شناسه ملی، وضعیت داشتن یا نداشتن شماره ثنا را استعلام کرده و نتیجه را به‌صورت فوری و دقیق اعلام می‌کند. این سرویس برای تایید ثبت‌نام در سیستم ثنا و دسترسی به اطلاعات مرتبط با آن کاربرد دارد.
+    استعلام داشتن یا نداشتن شماره ثنا برای شخص حقیقی یا حقوقی
 
     :param national_code: کد ملی یا شناسه ملی
-    :param is_company: حقوقی یا حقیقی
-    :param timeout: مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس 30 ثانیه — استعلام سبک، از تنظیم سراسری
-    :return: مقدار data از نوع bool است
+    :param is_company: شخص حقوقی True و شخص حقیقی False
+    :param timeout: مقدار Timeout به ثانیه؛ None یعنی مقدار سراسری
+    :return: مقدار result["data"] برابر True یعنی ثبت‌نام ثنا دارد
     """
     return request(URL, {
         "nationalCode": national_code,
         "isCompany": is_company,
-    }, timeout=timeout)
+    }, timeout)
